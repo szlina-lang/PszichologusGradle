@@ -58,14 +58,17 @@ public class WaitingListItem {
 	
 	public void setStatus (WaitingListActivity status) {
 		this.status = status;
-		
 	}
 	
-	public boolean isPsychologistSet(){
+	public String getWaitId () {
+		return waitId;
+	}
+	
+	public boolean isPsychologistSet () {
 		return getPsychologist () != null;
 	}
 	
-	public boolean isSpecializationSet(){
+	public boolean isSpecializationSet () {
 		return getSpecialization () != null;
 	}
 	

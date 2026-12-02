@@ -27,49 +27,23 @@ public class BookingManagerService {
 		b.setCancelledAt (now);
 		b.setCancelledWithinFreeWindow (true);
 		
-		givetheBookingtoAWLUponLemondas (b);
+		offerTimeSlotOfCancelledBookingToWaitingList (b.getTimeSlot ());
 	}
 	
-	public void offerCancelledBookingToWaitingList (TimeSlot timeSlot){
-		List<WaitingListItem> possibleWaitingListItems = waitingListService.sortFittingWLItemsByCreation (timeSlot);
-	}
-	
-	
-	
-	/*public void givetheBookingtoAWLUponLemondas(Booking booking){
-		if (booking.getStatus ().equals (BookingStatus.cancelled)) {
-			TimeSlot timeSlot = booking.getTimeSlot ();
-			List<WaitingListItem> possibleTimeSlots = waitingListRepository.searchWLByMatchingTimeSlots (timeSlot);
-			List<WaitingListItem> sortedPossibleTimeSlots = sortActiveEntriesByCreation (possibleTimeSlots);
-			int i = 0;
-			while (i < sortedPossibleTimeSlots.size () && !booking.getStatus ().equals (BookingStatus.confirmed)) {
-				WaitingListItem toBeBookedWL = sortedPossibleTimeSlots.get (i);
-				try {
-					bookingManagerService.foglalWl (toBeBookedWL, timeSlot);
-					toBeBookedWL.setStatus (WaitingListActivity.inactive);
-					return;
-				} catch (IllegalStateException e) {
-					System.out.println ("The Booking Waiting List entry " + i + "was unsuccessful.");
-				}
-				i++;
+	public void offerTimeSlotOfCancelledBookingToWaitingList (TimeSlot timeSlot){
+		List<WaitingListItem> possibleWaitingListItems = waitingListService.getSortedMatchingWLItems (timeSlot);
+		
+		for(WaitingListItem waitingListItem: possibleWaitingListItems){
+			try {
+				foglal (waitingListItem.getClient (), timeSlot);
+				waitingListItem.setStatus (WaitingListActivity.inactive);
+				return;
+			}
+			catch (IllegalStateException e){
+				System.out.println (waitingListItem.getWaitId () + " could not be booked.");
 			}
 		}
 	}
-	
-	
-	public Booking foglalWl (WaitingListItem matchingFirstWl, TimeSlot timeSlot){
-		if (timeSlot.isActive () && !timeSlot.isBooked () && timeSlot.getSpecialization ().isActive ()){
-			String bookingId = BookingRepository.generateBookingIdUponBooking ();
-			Booking newBooking = new Booking (bookingId, timeSlot, matchingFirstWl.getClient (), LocalDateTime.now (), timeSlot.getPrice ());
-			
-			bookingRepository.add (newBooking);
-			newBooking.setStatus (BookingStatus.confirmed);
-			System.out.println ("Based on your active Waiting List entry a booking was issued");
-			return newBooking;
-		}
-		throw new IllegalStateException ("This Waiting List Entry cannot be booked");
-	}
-	*/
 	
 	public Booking foglal (Client client, TimeSlot timeSlot) {
 		

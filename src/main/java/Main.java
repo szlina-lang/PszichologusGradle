@@ -12,13 +12,13 @@ import service.TimeSlotService;
 import java.time.LocalDateTime;
 
 
-static void serialize(){
+/*static void serialize(){
 	Gson gson = new Gson ();
 	String content = "{}";
 	
 	gson.fromJson (content);
 }
-
+*/
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 

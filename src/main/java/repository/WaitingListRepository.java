@@ -9,6 +9,10 @@ import java.util.List;
 public class WaitingListRepository {
 	List<WaitingListItem> wLList = new ArrayList<> ();
 	
+	public static WaitingListRepository getInstance () {
+		return null;
+	}
+	
 	public void add (WaitingListItem newWaiting) {
 		wLList.add (newWaiting);
 	}

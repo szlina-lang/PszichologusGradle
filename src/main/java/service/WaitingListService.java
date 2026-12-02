@@ -21,9 +21,13 @@ public class WaitingListService {
 	}
 	
 	
-	public List<WaitingListItem> sortFittingWLItemsByCreation (List<WaitingListItem> waitingListItems) {
+	public List<WaitingListItem> sortWLItemsByCreation (List<WaitingListItem> waitingListItems) {
 		return waitingListItems.stream ()
 				.sorted (Comparator.comparing (WaitingListItem::getCreatedAt)).toList ();
+	}
+	
+	public List<WaitingListItem> getSortedMatchingWLItems (TimeSlot timeSlot){
+		return sortWLItemsByCreation (waitingListRepository.searchWLByMatchingTimeSlots (timeSlot));
 	}
 	
 	

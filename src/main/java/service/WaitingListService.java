@@ -20,10 +20,6 @@ public class WaitingListService {
 		waitingListRepository.remove (wl);
 	}
 	
-	public List<WaitingListItem> sortActiveEntriesByCreation (List<WaitingListItem> searchMatch) {
-		return searchMatch.stream ().sorted (Comparator.comparing (WaitingListItem::getCreatedAt)).toList ();
-		//return getActiveWaitingList().stream().sorted(Comparator.comparing(WaitingListItem::getCreatedAt)).toList();
-	}
 	
 	public List<WaitingListItem> sortFittingWLItemsByCreation (List<WaitingListItem> waitingListItems) {
 		return waitingListItems.stream ()

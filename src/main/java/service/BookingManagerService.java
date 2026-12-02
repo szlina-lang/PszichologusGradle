@@ -30,8 +30,8 @@ public class BookingManagerService {
 		givetheBookingtoAWLUponLemondas (b);
 	}
 	
-	public void offerCancelledBookingToWaitingList (){
-		List<WaitingListItem> possibleWaitingListItems = waitingListService
+	public void offerCancelledBookingToWaitingList (TimeSlot timeSlot){
+		List<WaitingListItem> possibleWaitingListItems = waitingListService.sortFittingWLItemsByCreation (timeSlot);
 	}
 	
 	

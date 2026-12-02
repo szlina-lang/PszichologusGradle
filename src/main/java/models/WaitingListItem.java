@@ -1,0 +1,72 @@
+package models;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+public class WaitingListItem {
+	public String waitId;
+	public Client client;
+	public Psychologist psychologist;
+	public Specialization specialization;
+	LocalDate preferredStartDate;
+	LocalDate preferredEndDate;
+	LocalDateTime createdAt;
+	public WaitingListActivity status;
+	
+	public WaitingListItem (Client client, LocalDate preferredStartDate, LocalDate preferredEndDate, LocalDateTime createdAt) {
+		this.client = client;
+		this.preferredStartDate = preferredStartDate;
+		this.preferredEndDate = preferredEndDate;
+		createdAt = LocalDateTime.now ();
+	}
+	
+	public Client getClient () {
+		return client;
+	}
+	
+	public Psychologist getPsychologist () {
+		return psychologist;
+	}
+	
+	public Specialization getSpecialization () {
+		return specialization;
+	}
+	
+	public void setPsychologist (Psychologist psychologist) {
+		this.psychologist = psychologist;
+	}
+	
+	public void setSpecialization (Specialization specialization) {
+		this.specialization = specialization;
+	}
+	
+	public LocalDate getPreferredStartDate () {
+		return preferredStartDate;
+	}
+	
+	public LocalDate getPreferredEndDate () {
+		return preferredEndDate;
+	}
+	
+	public LocalDateTime getCreatedAt () {
+		return createdAt;
+	}
+	
+	public WaitingListActivity getStatus () {
+		return status;
+	}
+	
+	public void setStatus (WaitingListActivity status) {
+		this.status = status;
+		
+	}
+	
+	public boolean isPsychologistSet(){
+		return getPsychologist () != null;
+	}
+	
+	public boolean isSpecializationSet(){
+		return getSpecialization () != null;
+	}
+	
+}

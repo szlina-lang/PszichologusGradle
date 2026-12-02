@@ -1,0 +1,53 @@
+package service;
+
+import models.ConsultationType;
+import models.Psychologist;
+import models.Specialization;
+import models.TimeSlot;
+import repository.PsychologistRepository;
+import repository.TimeSlotRepository;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public class TimeSlotService {
+	private TimeSlotRepository timeSlotRepository = TimeSlotRepository.getInstance ();
+	private PsychologistRepository psySlotRepository = PsychologistRepository.getInstance ();
+	
+	
+	public TimeSlot createTimeSlot (String slotId, String psychologistId, Specialization spec, LocalDateTime start, int dur, ConsultationType type, int price) {
+		var psychologist = psySlotRepository.getById(psychologistId);
+		
+		if (!psychologist.isActive ()) {
+			throw new IllegalStateException ("The psychologist is inactive");
+		}
+		if (!spec.isActive () || !psychologist.getPsychologistSpecializations ().contains (spec)) {
+			throw new IllegalArgumentException ("You are not licensed for this specialization");
+		}
+		if (start.isBefore (LocalDateTime.now ())) {
+			throw new IllegalArgumentException ("You cannot create a timeslot for a time in the past");
+		}
+		TimeSlot newTimeSlot = new TimeSlot (slotId, psychologist.getId (), spec, start, dur, type, price);
+		
+		for (TimeSlot marFelvett : timeSlotRepository.searchTimeslotsByPsychologist (psychologist)) {
+			if (marFelvett.isActive ()&& marFelvett.vanAtfedes (newTimeSlot)) {
+				throw new IllegalStateException ("There is an overlap with an active time slot");
+			}
+		}
+		timeSlotRepository.add (newTimeSlot);
+		return newTimeSlot;
+	}
+	
+	protected boolean isCancellable (TimeSlot timeSlot, LocalDateTime now) {
+		LocalDateTime consultationStartTime = timeSlot.getStartTime ();
+		LocalDateTime latestCancelTime = consultationStartTime.minusHours (24);
+		
+		return !now.isAfter (latestCancelTime);
+	}
+	
+	public List<TimeSlot> getAllTimeSlotByPsychologist (Psychologist psychologist) {
+		return timeSlotRepository.searchTimeslotsByPsychologist (psychologist);
+	}
+	
+}

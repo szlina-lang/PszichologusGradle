@@ -13,6 +13,7 @@ public class BookingManagerService {
 	public PsychologistRepository psyRepository = PsychologistRepository.getInstance ();
 	public WaitingListRepository waitingListRepository = WaitingListRepository.getInstance ();
 	public TimeSlotService timeSlotService = new TimeSlotService ();
+	public WaitingListService waitingListService = new WaitingListService ();
 	
 	public BookingManagerService () {
 	}
@@ -30,7 +31,7 @@ public class BookingManagerService {
 	}
 	
 	public void offerCancelledBookingToWaitingList (){
-		List<WaitingListItem> possibleWaitingListItems = w
+		List<WaitingListItem> possibleWaitingListItems = waitingListService
 	}
 	
 	

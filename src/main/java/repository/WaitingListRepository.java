@@ -38,11 +38,13 @@ public class WaitingListRepository {
 	public List<WaitingListItem> searchWLByMatchingTimeSlots(TimeSlot timeSlot){
 		LocalDate timeSlotDay = timeSlot.getStartTime ().toLocalDate ();
 		
-		return getActiveWaitingList ().stream ().filter
-				(searched ->searched.getPsychologist().equals (timeSlot.getPsychologistId ())
-						|| searched.getSpecialization ().equals(timeSlot.getSpecialization ())
-						&& !timeSlotDay.isBefore (searched.getPreferredStartDate ())
-						&& !timeSlotDay.isAfter (searched.getPreferredEndDate ()))
+		return getActiveWaitingList ().stream ()
+				.filter (searched ->searched.getPsychologist().getId ().equals (timeSlot.getPsychologistId ())
+                    || searched.getPsychologist () == null)
+				.filter (searched ->searched.getSpecialization ().equals(timeSlot.getSpecialization ())
+					|| searched.getSpecialization () == null)
+				.filter (searched -> !timeSlotDay.isBefore (searched.getPreferredStartDate ())
+					&& !timeSlotDay.isAfter (searched.getPreferredEndDate ()))
 				.toList ();
 	}
 	

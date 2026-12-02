@@ -16,12 +16,18 @@ public class WaitingListService {
 	//public TimeSlot timeSlot;
 	
 	
-	public void torol(WaitingListItem wl){
-	   waitingListRepository.remove (wl);
+	public void torol (WaitingListItem wl) {
+		waitingListRepository.remove (wl);
 	}
-	public List<WaitingListItem> sortActiveEntriesByCreation(List<WaitingListItem> searchMatch) {
-		return searchMatch.stream().sorted(Comparator.comparing(WaitingListItem::getCreatedAt)).toList();
+	
+	public List<WaitingListItem> sortActiveEntriesByCreation (List<WaitingListItem> searchMatch) {
+		return searchMatch.stream ().sorted (Comparator.comparing (WaitingListItem::getCreatedAt)).toList ();
 		//return getActiveWaitingList().stream().sorted(Comparator.comparing(WaitingListItem::getCreatedAt)).toList();
+	}
+	
+	public List<WaitingListItem> sortFittingWLItemsByCreation (List<WaitingListItem> waitingListItems) {
+		return waitingListItems.stream ()
+				.sorted (Comparator.comparing (WaitingListItem::getCreatedAt)).toList ();
 	}
 	
 	
@@ -33,28 +39,27 @@ public class WaitingListService {
 		waitingListItem.setSpecialization (specialization);
 	}   */
 	
-	public boolean eligableToWaitingList(WaitingListItem wl){
+	public boolean eligableToWaitingList (WaitingListItem wl) {
 		return true;
 	}
 	
-	public List<WaitingListItem> getWaitingListJelentkezesByClient(Client client){
+	public List<WaitingListItem> getWaitingListJelentkezesByClient (Client client) {
 		return waitingListRepository.searchWLByClient (client);
 	}
 	
-	public WaitingListItem jelentkezik(Client client, LocalDate preferredStartDate, LocalDate preferredEndDate, LocalDateTime createdAt, Psychologist psychologist, Specialization specialization){
+	public WaitingListItem jelentkezik (Client client, LocalDate preferredStartDate, LocalDate preferredEndDate, LocalDateTime createdAt, Psychologist psychologist, Specialization specialization) {
 		WaitingListItem newWaitingListEntry = new WaitingListItem (client, preferredStartDate, preferredEndDate, createdAt);
 		
-		if (newWaitingListEntry.isPsychologistSet () || newWaitingListEntry.isSpecializationSet ()){
-			newWaitingListEntry.setStatus(WaitingListActivity.active);
-			if (newWaitingListEntry.isPsychologistSet () && waitingListRepository.vanMarActiveWL (client, psychologist)){
+		if (newWaitingListEntry.isPsychologistSet () || newWaitingListEntry.isSpecializationSet ()) {
+			newWaitingListEntry.setStatus (WaitingListActivity.active);
+			if (newWaitingListEntry.isPsychologistSet () && waitingListRepository.vanMarActiveWL (client, psychologist)) {
 				newWaitingListEntry.setStatus (WaitingListActivity.inactive);
 				throw new IllegalStateException ("You already in the Waiting List queue for this Psychologist");
 			}
-			waitingListRepository.add(newWaitingListEntry);
+			waitingListRepository.add (newWaitingListEntry);
 		}
 		return newWaitingListEntry;
 	}
-	
 	
 	
 }

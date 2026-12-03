@@ -143,8 +143,8 @@ public class RootObject {
 		private String bookedAt;
 		private long bookedPrice;
 		private String status;
-		private Object cancelledAt;
-		private Object cancelledWithinFreeWindow;
+		private String cancelledAt;
+		private Boolean cancelledWithinFreeWindow;
 		
 		public String getBookingId () {
 			return bookingId;
@@ -198,7 +198,7 @@ public class RootObject {
 			return cancelledAt;
 		}
 		
-		public void setCancelledAt (Object cancelledAt) {
+		public void setCancelledAt (String cancelledAt) {
 			this.cancelledAt = cancelledAt;
 		}
 		
@@ -206,7 +206,7 @@ public class RootObject {
 			return cancelledWithinFreeWindow;
 		}
 		
-		public void setCancelledWithinFreeWindow (Object cancelledWithinFreeWindow) {
+		public void setCancelledWithinFreeWindow (Boolean cancelledWithinFreeWindow) {
 			this.cancelledWithinFreeWindow = cancelledWithinFreeWindow;
 		}
 		

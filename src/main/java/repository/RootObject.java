@@ -219,7 +219,7 @@ public class RootObject {
 		private String startTime;
 		private int durationMinutes;
 		private String type;
-		private long price;
+		private int price;
 		
 		public String getSlotId () {
 			return slotId;
@@ -273,7 +273,7 @@ public class RootObject {
 			return price;
 		}
 		
-		public void setPrice (long price) {
+		public void setPrice (int price) {
 			this.price = price;
 		}
 	}

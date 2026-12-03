@@ -54,6 +54,14 @@ public class DataSaver {
 			}
 		}
 		List<Client> clients = loadClients (data);
+		
+		for (Client client: clients){
+			System.out.println (client);
+		}
+		
+		List<TimeSlot> timeSlots = loadTimeSlots (data,psychologist , specializations);
+		
+		
 	}
 	
 	private List<Specialization> loadSpecializations (RootObject data) {
@@ -122,15 +130,16 @@ public class DataSaver {
 	private List<TimeSlot> loadTimeSlots (RootObject data, ArrayList<Specialization> specList, ArrayList<Psychologist> psychologists){
 		List<TimeSlot> timeSlots = new ArrayList<> ();
 		
-		
 		for (RootObject.TimeSlot timeSlot: data.getTimeSlots ()){
 			
 			Specialization spec = searchSpecialization (timeSlot.getSlotId (), specList);
+			Psychologist p =searchPsychologist (timeSlot.getPsychologistId (),psychologists);
 			
 			LocalDateTime start = LocalDateTime.parse (timeSlot.getStartTime ());
-			int duration = Integer.parseInt (timeSlot.getDurationMinutes ());
+			int duration = Math.toIntExact (timeSlot.getDurationMinutes ());
+			ConsultationType type = ConsultationType.valueOf (timeSlot.getType ());
 			
-			TimeSlot newTimeSlot = new TimeSlot (timeSlot.getSlotId (),timeSlot.getPsychologistId (),spec,start, timeSlot.getDurationMinutes ().ParseInt(), timeSlot.getType ().contains (ConsultationType.values ()),timeSlot.getPrice ());
+			TimeSlot newTimeSlot = new TimeSlot (timeSlot.getSlotId (), p.getPsychologistId (),spec,start, duration,type, (int) timeSlot.getPrice ());
 			timeSlots.add (newTimeSlot);
 		}
 		return timeSlots;

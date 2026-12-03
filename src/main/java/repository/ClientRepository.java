@@ -4,6 +4,7 @@ import models.User;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 public class ClientRepository {
@@ -23,7 +24,12 @@ public class ClientRepository {
 		return clientList;
 	}
 	
-	public Optional<Client> getClientById (String id){
-		return clientList.stream().filter (client -> client.getClientId ().equalsIgnoreCase (id)).findFirst ();
+	public Client getClientById (String id){
+		try {
+			return clientList.stream().filter (client -> client.getClientId ().equalsIgnoreCase (id)).findFirst ().get ();
+		} catch (NoSuchElementException e) {
+			throw new IllegalArgumentException ("There wasn't any match found for this id: " + id,e);
+		}
+		
 	}
 }

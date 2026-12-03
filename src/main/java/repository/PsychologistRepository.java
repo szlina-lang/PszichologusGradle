@@ -6,6 +6,7 @@ import models.User;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class PsychologistRepository {
 	protected PsychologistRepository () {
@@ -41,6 +42,10 @@ public class PsychologistRepository {
 	}
 	
 	public Psychologist getById (String psychologistId) {
-		return psychologistList.stream ().filter (p -> psychologistId.equals ( p.getId())).toList ().getFirst ();
+		try {
+			return psychologistList.stream ().filter (p -> psychologistId.equals ( p.getPsychologistId ())).findFirst ().get ();
+		} catch (NoSuchElementException e) {
+			throw new IllegalArgumentException ("There wasn't any match found for this id: " + psychologistId, e);
+		}
 	}
 }

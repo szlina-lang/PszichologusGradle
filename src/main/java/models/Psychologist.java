@@ -66,4 +66,5 @@ public class Psychologist {
 	public User getUser () {
 		return user;
 	}
+	
 }

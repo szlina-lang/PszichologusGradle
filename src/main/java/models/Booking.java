@@ -1,9 +1,8 @@
 package models;
 
-import java.io.Serializable;
 import java.time.*;
 
-public class Booking implements Serializable {
+public class Booking {
     public String bookingId;
 	public TimeSlot timeSlot;
 	public Client client;
@@ -11,16 +10,18 @@ public class Booking implements Serializable {
 	public int bookedPrice;
 	public BookingStatus status;
 	LocalDateTime cancelledAt;
-	public boolean cancelledWithinFreeWindow;
+	public Boolean cancelledWithinFreeWindow;
 	
 	
-	public Booking (String bookingId, TimeSlot timeSlot, Client client, LocalDateTime bookedAt, int bookedPrice) {
+	public Booking (String bookingId, TimeSlot timeSlot, Client client, LocalDateTime bookedAt, int bookedPrice, BookingStatus status, LocalDateTime cancelledAt, Boolean cancelledWithinFreeWindow) {
 		this.bookingId = bookingId;
 		this.timeSlot= timeSlot;
-		this.client.clientId = client.clientId;
-		this.bookedAt = LocalDateTime.now ();
+		this.client = client;
+		this.bookedAt = bookedAt;
 		this.bookedPrice = bookedPrice;
-		setStatus (BookingStatus.confirmed);
+		this.status = status;
+		this.cancelledAt = cancelledAt;
+		this.cancelledWithinFreeWindow = cancelledWithinFreeWindow;
 	}
 	
 	public void setCancelledAt (LocalDateTime cancelledAt) {

@@ -65,10 +65,10 @@ public class BookingManagerService {
 		
 		String bookingId = BookingRepository.generateBookingIdUponBooking ();
 		
-		Booking newBooking = new Booking (bookingId, timeSlot, client, LocalDateTime.now (), timeSlot.getPrice ());
+		Booking newBooking = new Booking (bookingId, timeSlot, client, LocalDateTime.now (), timeSlot.getPrice (), BookingStatus.confirmed, null, null);
 		
 		bookingRepository.add (newBooking);
-		newBooking.setStatus (BookingStatus.confirmed);
+		timeSlot.setBooked (true);
 		System.out.println ("The chosen time slot has been booked.");
 		
 		return newBooking;

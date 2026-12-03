@@ -4,6 +4,7 @@ import models.User;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class ClientRepository {
 	
@@ -17,7 +18,12 @@ public class ClientRepository {
 	}
 	
 	List<Client> clientList = new ArrayList<> ();
-	public User user;
 	
+	public List<Client> getClientList () {
+		return clientList;
+	}
 	
+	public Optional<Client> getClientById (String id){
+		return clientList.stream().filter (client -> client.getClientId ().equalsIgnoreCase (id)).findFirst ();
+	}
 }

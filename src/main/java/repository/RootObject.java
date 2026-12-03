@@ -321,6 +321,7 @@ public class RootObject {
 		private String psychologistId;
 		private String name;
 		private String email;
+		private String phone;
 		private List<String> specializationIds;
 		private boolean active;
 		
@@ -346,6 +347,14 @@ public class RootObject {
 		
 		public void setEmail (String email) {
 			this.email = email;
+		}
+		
+		public String getPhone () {
+			return phone;
+		}
+		
+		public void setPhone (String phone) {
+			this.phone = phone;
 		}
 		
 		public List<String> getSpecializationIds () {

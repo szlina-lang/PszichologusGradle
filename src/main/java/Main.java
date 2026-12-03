@@ -28,6 +28,7 @@ import java.time.LocalDateTime;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
 public static void main (String[] args) throws FileNotFoundException {
+	System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
 	DataSaver dataSaver = new DataSaver();
 	dataSaver.load();
 	Scanner input = new Scanner (System.in);

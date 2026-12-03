@@ -5,7 +5,10 @@ import repository.TimeSlotRepository;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-public class Psychologist extends Szerepkor{
+public class Psychologist {
+	protected String name;
+	protected String email;
+	protected String phone;
 	public User user;
 	public String psychologistId;
 	public ArrayList<Specialization> psychologistSpecializations = new ArrayList<> ();

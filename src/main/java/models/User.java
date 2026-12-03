@@ -5,19 +5,19 @@ import java.util.UUID;
 public class User {
 
 	private final String username;
-	private final Szerepkor szerepkor;
+	private final String userId;
 	
-	public User (String username, Szerepkor szerepkor) {
+	public User (String username, String userId) {
 		this.username = username;
-		this.szerepkor = szerepkor;
+		this.userId = userId;
+	}
+	
+	public String getUserId () {
+		return userId;
 	}
 	
 	public String getUsername () {
 		return username;
-	}
-	
-	public Szerepkor getSzerepkor () {
-		return szerepkor;
 	}
 	
 }

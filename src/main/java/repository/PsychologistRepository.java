@@ -1,8 +1,6 @@
 package repository;
 
 import models.Psychologist;
-import models.TimeSlot;
-import models.User;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +39,7 @@ public class PsychologistRepository {
 		return null;
 	}
 	
-	public Psychologist getById (String psychologistId) {
+	public Psychologist getPsychologistById (String psychologistId) {
 		try {
 			return psychologistList.stream ().filter (p -> psychologistId.equals ( p.getPsychologistId ())).findFirst ().get ();
 		} catch (NoSuchElementException e) {

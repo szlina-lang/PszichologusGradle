@@ -56,7 +56,7 @@ public class BookingManagerService {
 		else if (!timeSlot.isBookable ()){
 			throw new IllegalStateException ("The selected time slot has already started");
 		}
-		else if (!(psyRepository.getById (timeSlot.getPsychologistId ())).isActive ()){
+		else if (!(psyRepository.getPsychologistById (timeSlot.getPsychologistId ())).isActive ()){
 			throw new IllegalStateException ("Currently you cannot book an appointment to the selected psychologist");
 		}
 		else if (!timeSlot.getSpecialization ().isActive ()){

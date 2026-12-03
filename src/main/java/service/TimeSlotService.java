@@ -7,7 +7,6 @@ import models.TimeSlot;
 import repository.PsychologistRepository;
 import repository.TimeSlotRepository;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -17,7 +16,7 @@ public class TimeSlotService {
 	
 	
 	public TimeSlot createTimeSlot (String slotId, String psychologistId, Specialization spec, LocalDateTime start, int dur, ConsultationType type, int price) {
-		var psychologist = psySlotRepository.getById(psychologistId);
+		var psychologist = psySlotRepository.getPsychologistById (psychologistId);
 		
 		if (!psychologist.isActive ()) {
 			throw new IllegalStateException ("The psychologist is inactive");

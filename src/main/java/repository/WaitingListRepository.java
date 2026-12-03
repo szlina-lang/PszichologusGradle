@@ -43,7 +43,7 @@ public class WaitingListRepository {
 		LocalDate timeSlotDay = timeSlot.getStartTime ().toLocalDate ();
 		
 		return getActiveWaitingList ().stream ()
-				.filter (searched ->searched.getPsychologist().getId ().equals (timeSlot.getPsychologistId ())
+				.filter (searched ->searched.getPsychologist().getPsychologistId ().equals (timeSlot.getPsychologistId ())
                     || searched.getPsychologist () == null)
 				.filter (searched ->searched.getSpecialization ().equals(timeSlot.getSpecialization ())
 					|| searched.getSpecialization () == null)

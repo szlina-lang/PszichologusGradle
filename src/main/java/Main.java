@@ -3,6 +3,7 @@ import models.*;
 
 import java.util.Scanner;
 
+import repository.DataSaver;
 import repository.PsychologistRepository;
 import repository.TimeSlotRepository;
 import service.BookingManagerService;
@@ -13,19 +14,20 @@ import service.TimeSlotService;
 import java.time.LocalDateTime;
 
 
-static void serialize(){
+/*static void serialize(){
 	Gson gson = new Gson ();
 	String content = "{}";
 	
 	gson.fromJson (content);
 }
+>*/
 
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
-public static void main (String[] args) {
+public static void main (String[] args) throws FileNotFoundException {
 	DataSaver dataSaver = new DataSaver();
 	dataSaver.load();
 	Scanner input = new Scanner (System.in);

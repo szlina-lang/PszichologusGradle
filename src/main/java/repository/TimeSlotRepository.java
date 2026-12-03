@@ -37,7 +37,7 @@ public class TimeSlotRepository {
 	//itt a jelenlegi időnél későbbi TimeSlotokat listázzuk, pszichológusonként
 	public List<TimeSlot> searchTimeslotsByPsychologist (Psychologist p) {
 		return getBookableTimeSlots ().stream ()
-				.filter (timeSlot -> Objects.equals (timeSlot.getPsychologistId (), p.getId ())).toList ();
+				.filter (timeSlot -> Objects.equals (timeSlot.getPsychologistId (), p.getPsychologistId ())).toList ();
 	}
 	
 	//itt a jelenlegi időnél későbbi TimeSlotokat listázzuk, specializációnként

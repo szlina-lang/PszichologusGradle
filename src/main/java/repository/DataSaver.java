@@ -15,9 +15,9 @@ public class DataSaver {
 		
 		Gson gson = new Gson ();
 		
-		String filename = "src/main/resources/data.json";
+		String filename = "src/main/resources/PsychologistData.json";
 		
-		try (JsonReader reader = new JsonReader(new FileReader(filename))){
+		try (JsonReader reader = new JsonReader(new FileReader(filename, StandardCharsets.UTF_8))){
 			
 			return gson.fromJson(reader, RootObject.class);
 		}

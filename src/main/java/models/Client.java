@@ -2,7 +2,7 @@ package models;
 
 import repository.TimeSlotRepository;
 
-public class Client extends Szerepkor{
+public class Client{
 	public String clientId;
 	protected String name;
 	protected String email;

@@ -217,7 +217,7 @@ public class RootObject {
 		private String psychologistId;
 		private String specializationId;
 		private String startTime;
-		private long durationMinutes;
+		private int durationMinutes;
 		private String type;
 		private long price;
 		
@@ -257,7 +257,7 @@ public class RootObject {
 			return durationMinutes;
 		}
 		
-		public void setDurationMinutes (long durationMinutes) {
+		public void setDurationMinutes (int durationMinutes) {
 			this.durationMinutes = durationMinutes;
 		}
 		

@@ -1,15 +1,14 @@
 package repository;
 
 import java.io.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.stream.JsonReader;
-import models.Client;
-import models.Psychologist;
-import models.Specialization;
+import models.*;
 
 import java.nio.charset.StandardCharsets;
 import java.util.NoSuchElementException;
@@ -120,4 +119,21 @@ public class DataSaver {
 			throw new IllegalArgumentException ("Specialization was not found: " + pId, e);
 		}
 	}
+	private List<TimeSlot> loadTimeSlots (RootObject data, ArrayList<Specialization> specList, ArrayList<Psychologist> psychologists){
+		List<TimeSlot> timeSlots = new ArrayList<> ();
+		
+		
+		for (RootObject.TimeSlot timeSlot: data.getTimeSlots ()){
+			
+			Specialization spec = searchSpecialization (timeSlot.getSlotId (), specList);
+			
+			LocalDateTime start = LocalDateTime.parse (timeSlot.getStartTime ());
+			int duration = Integer.parseInt (timeSlot.getDurationMinutes ());
+			
+			TimeSlot newTimeSlot = new TimeSlot (timeSlot.getSlotId (),timeSlot.getPsychologistId (),spec,start, timeSlot.getDurationMinutes ().ParseInt(), timeSlot.getType ().contains (ConsultationType.values ()),timeSlot.getPrice ());
+			timeSlots.add (newTimeSlot);
+		}
+		return timeSlots;
+	}
+	
 }

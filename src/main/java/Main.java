@@ -3,6 +3,7 @@ import models.*;
 
 import java.util.Scanner;
 
+import repository.PsychologistRepository;
 import repository.TimeSlotRepository;
 import service.BookingManagerService;
 import service.PsychologistService;
@@ -12,13 +13,13 @@ import service.TimeSlotService;
 import java.time.LocalDateTime;
 
 
-/*static void serialize(){
+static void serialize(){
 	Gson gson = new Gson ();
 	String content = "{}";
 	
 	gson.fromJson (content);
 }
-*/
+
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 
@@ -35,10 +36,10 @@ public static void main (String[] args) {
 	boolean fomenu = true;
 	while (fomenu) {
 		System.out.println ("Do you want to login as:");
-		System.out.println ("1 - ADMIN");
-		System.out.println ("2 - PSYCHOLOGIST");
-		System.out.println ("3 - CLIENT");
-		System.out.println ("4 - CLOSE");
+		System.out.println ("1 - Admin");
+		System.out.println ("2 - Psychologist");
+		System.out.println ("3 - Client");
+		System.out.println ("4 - Exit");
 		
 		String szerepkor = input.nextLine ();
 		switch (szerepkor) {

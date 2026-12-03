@@ -171,7 +171,7 @@ public class DataSaver {
 			  LocalDateTime bookedAt = LocalDateTime.parse (booking.getBookedAt ());
 			  int bookedPrice = Math.toIntExact (booking.getBookedPrice ());
 			  BookingStatus type = BookingStatus.valueOf (booking.getStatus ());
-			  LocalDateTime cancelledAt = LocalDateTime.parse (booking.getCancelledAt ());
+			  LocalDateTime cancelledAt = booking.getCancelledAt ();
 			  
 			  Booking newBooking = new Booking (booking.getBookingId (), timeSlot, client, bookedAt, bookedPrice, type, booking.getCancelledAt (), booking.getCancelledWithinFreeWindow ());
 			  

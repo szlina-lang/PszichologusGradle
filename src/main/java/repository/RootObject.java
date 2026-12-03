@@ -1,5 +1,6 @@
 package repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class RootObject {
@@ -141,7 +142,7 @@ public class RootObject {
 		private String slotId;
 		private String clientId;
 		private String bookedAt;
-		private long bookedPrice;
+		private int bookedPrice;
 		private String status;
 		private String cancelledAt;
 		private Boolean cancelledWithinFreeWindow;
@@ -178,11 +179,11 @@ public class RootObject {
 			this.bookedAt = bookedAt;
 		}
 		
-		public long getBookedPrice () {
+		public int getBookedPrice () {
 			return bookedPrice;
 		}
 		
-		public void setBookedPrice (long bookedPrice) {
+		public void setBookedPrice (int bookedPrice) {
 			this.bookedPrice = bookedPrice;
 		}
 		
@@ -194,15 +195,15 @@ public class RootObject {
 			this.status = status;
 		}
 		
-		public Object getCancelledAt () {
-			return cancelledAt;
+		public LocalDateTime getCancelledAt () {
+			return LocalDateTime.parse (cancelledAt);
 		}
 		
 		public void setCancelledAt (String cancelledAt) {
 			this.cancelledAt = cancelledAt;
 		}
 		
-		public Object getCancelledWithinFreeWindow () {
+		public Boolean getCancelledWithinFreeWindow () {
 			return cancelledWithinFreeWindow;
 		}
 		
@@ -253,7 +254,7 @@ public class RootObject {
 			this.startTime = startTime;
 		}
 		
-		public long getDurationMinutes () {
+		public int getDurationMinutes () {
 			return durationMinutes;
 		}
 		
@@ -269,7 +270,7 @@ public class RootObject {
 			this.type = type;
 		}
 		
-		public long getPrice () {
+		public int getPrice () {
 			return price;
 		}
 		

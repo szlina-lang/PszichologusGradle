@@ -26,6 +26,8 @@ static void serialize(){
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
 public static void main (String[] args) {
+	DataSaver dataSaver = new DataSaver();
+	dataSaver.load();
 	Scanner input = new Scanner (System.in);
 	PsychologistService psychologistService = new PsychologistService ();
 	TimeSlotService timeSlotService = new TimeSlotService ();

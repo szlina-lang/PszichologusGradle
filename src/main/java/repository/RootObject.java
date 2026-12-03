@@ -58,346 +58,350 @@ public class RootObject {
 	public void setWaitingList (List<WaitingListItem> waitingList) {
 		this.waitingList = waitingList;
 	}
-}
-
-class WaitingListItem {
-	private String waitId;
-	private String clientId;
-	private String psychologistId;
-	private Object specializationId;
-	private String preferredStartDate;
-	private String preferredEndDate;
-	private String createdAt;
-	private String status;
 	
-	public String getWaitId () {
-		return waitId;
-	}
-	
-	public void setWaitId (String waitId) {
-		this.waitId = waitId;
-	}
-	
-	public String getClientId () {
-		return clientId;
-	}
-	
-	public void setClientId (String clientId) {
-		this.clientId = clientId;
-	}
-	
-	public String getPsychologistId () {
-		return psychologistId;
-	}
-	
-	public void setPsychologistId (String psychologistId) {
-		this.psychologistId = psychologistId;
-	}
-	
-	public Object getSpecializationId () {
-		return specializationId;
-	}
-	
-	public void setSpecializationId (Object specializationId) {
-		this.specializationId = specializationId;
-	}
-	
-	public String getPreferredStartDate () {
-		return preferredStartDate;
-	}
-	
-	public void setPreferredStartDate (String preferredStartDate) {
-		this.preferredStartDate = preferredStartDate;
-	}
-	
-	public String getPreferredEndDate () {
-		return preferredEndDate;
-	}
-	
-	public void setPreferredEndDate (String preferredEndDate) {
-		this.preferredEndDate = preferredEndDate;
-	}
-	
-	public String getCreatedAt () {
-		return createdAt;
-	}
-	
-	public void setCreatedAt (String createdAt) {
-		this.createdAt = createdAt;
-	}
-	
-	public String getStatus () {
-		return status;
-	}
-	
-	public void setStatus (String status) {
-		this.status = status;
-	}
-}
-
-class Booking {
-	private String bookingId;
-	private String slotId;
-	private String clientId;
-	private String bookedAt;
-	private long bookedPrice;
-	private String status;
-	private Object cancelledAt;
-	private Object cancelledWithinFreeWindow;
-	
-	public String getBookingId () {
-		return bookingId;
-	}
-	
-	public void setBookingId (String bookingId) {
-		this.bookingId = bookingId;
-	}
-	
-	public String getSlotId () {
-		return slotId;
-	}
-	
-	public void setSlotId (String slotId) {
-		this.slotId = slotId;
-	}
-	
-	public String getClientId () {
-		return clientId;
-	}
-	
-	public void setClientId (String clientId) {
-		this.clientId = clientId;
-	}
-	
-	public String getBookedAt () {
-		return bookedAt;
-	}
-	
-	public void setBookedAt (String bookedAt) {
-		this.bookedAt = bookedAt;
-	}
-	
-	public long getBookedPrice () {
-		return bookedPrice;
-	}
-	
-	public void setBookedPrice (long bookedPrice) {
-		this.bookedPrice = bookedPrice;
-	}
-	
-	public String getStatus () {
-		return status;
-	}
-	
-	public void setStatus (String status) {
-		this.status = status;
-	}
-	
-	public Object getCancelledAt () {
-		return cancelledAt;
-	}
-	
-	public void setCancelledAt (Object cancelledAt) {
-		this.cancelledAt = cancelledAt;
-	}
-	
-	public Object getCancelledWithinFreeWindow () {
-		return cancelledWithinFreeWindow;
-	}
-	
-	public void setCancelledWithinFreeWindow (Object cancelledWithinFreeWindow) {
-		this.cancelledWithinFreeWindow = cancelledWithinFreeWindow;
-	}
-}
-
-class TimeSlot {
-	private String slotId;
-	private String psychologistId;
-	private String specializationId;
-	private String startTime;
-	private long durationMinutes;
-	private String type;
-	private long price;
-	
-	public String getSlotId () {
-		return slotId;
-	}
-	
-	public void setSlotId (String slotId) {
-		this.slotId = slotId;
-	}
-	
-	public String getPsychologistId () {
-		return psychologistId;
-	}
-	
-	public void setPsychologistId (String psychologistId) {
-		this.psychologistId = psychologistId;
-	}
-	
-	public String getSpecializationId () {
-		return specializationId;
-	}
-	
-	public void setSpecializationId (String specializationId) {
-		this.specializationId = specializationId;
-	}
-	
-	public String getStartTime () {
-		return startTime;
-	}
-	
-	public void setStartTime (String startTime) {
-		this.startTime = startTime;
-	}
-	
-	public long getDurationMinutes () {
-		return durationMinutes;
-	}
-	
-	public void setDurationMinutes (long durationMinutes) {
-		this.durationMinutes = durationMinutes;
-	}
-	
-	public String getType () {
-		return type;
-	}
-	
-	public void setType (String type) {
-		this.type = type;
-	}
-	
-	public long getPrice () {
-		return price;
-	}
-	
-	public void setPrice (long price) {
-		this.price = price;
-	}
-}
-
-class Client {
-	private String clientId;
-	private String name;
-	private String email;
-	private String phone;
-	
-	public String getClientId () {
-		return clientId;
-	}
-	
-	public void setClientId (String clientId) {
-		this.clientId = clientId;
-	}
-	
-	public String getName () {
-		return name;
-	}
-	
-	public void setName (String name) {
-		this.name = name;
-	}
-	
-	public String getEmail () {
-		return email;
-	}
-	
-	public void setEmail (String email) {
-		this.email = email;
-	}
-	
-	public String getPhone () {
-		return phone;
-	}
 	
-	public void setPhone (String phone) {
-		this.phone = phone;
+	static class WaitingListItem {
+		private String waitId;
+		private String clientId;
+		private String psychologistId;
+		private Object specializationId;
+		private String preferredStartDate;
+		private String preferredEndDate;
+		private String createdAt;
+		private String status;
+		
+		public String getWaitId () {
+			return waitId;
+		}
+		
+		public void setWaitId (String waitId) {
+			this.waitId = waitId;
+		}
+		
+		public String getClientId () {
+			return clientId;
+		}
+		
+		public void setClientId (String clientId) {
+			this.clientId = clientId;
+		}
+		
+		public String getPsychologistId () {
+			return psychologistId;
+		}
+		
+		public void setPsychologistId (String psychologistId) {
+			this.psychologistId = psychologistId;
+		}
+		
+		public Object getSpecializationId () {
+			return specializationId;
+		}
+		
+		public void setSpecializationId (Object specializationId) {
+			this.specializationId = specializationId;
+		}
+		
+		public String getPreferredStartDate () {
+			return preferredStartDate;
+		}
+		
+		public void setPreferredStartDate (String preferredStartDate) {
+			this.preferredStartDate = preferredStartDate;
+		}
+		
+		public String getPreferredEndDate () {
+			return preferredEndDate;
+		}
+		
+		public void setPreferredEndDate (String preferredEndDate) {
+			this.preferredEndDate = preferredEndDate;
+		}
+		
+		public String getCreatedAt () {
+			return createdAt;
+		}
+		
+		public void setCreatedAt (String createdAt) {
+			this.createdAt = createdAt;
+		}
+		
+		public String getStatus () {
+			return status;
+		}
+		
+		public void setStatus (String status) {
+			this.status = status;
+		}
+		
+	}
+	
+	public static class Booking {
+		private String bookingId;
+		private String slotId;
+		private String clientId;
+		private String bookedAt;
+		private long bookedPrice;
+		private String status;
+		private Object cancelledAt;
+		private Object cancelledWithinFreeWindow;
+		
+		public String getBookingId () {
+			return bookingId;
+		}
+		
+		public void setBookingId (String bookingId) {
+			this.bookingId = bookingId;
+		}
+		
+		public String getSlotId () {
+			return slotId;
+		}
+		
+		public void setSlotId (String slotId) {
+			this.slotId = slotId;
+		}
+		
+		public String getClientId () {
+			return clientId;
+		}
+		
+		public void setClientId (String clientId) {
+			this.clientId = clientId;
+		}
+		
+		public String getBookedAt () {
+			return bookedAt;
+		}
+		
+		public void setBookedAt (String bookedAt) {
+			this.bookedAt = bookedAt;
+		}
+		
+		public long getBookedPrice () {
+			return bookedPrice;
+		}
+		
+		public void setBookedPrice (long bookedPrice) {
+			this.bookedPrice = bookedPrice;
+		}
+		
+		public String getStatus () {
+			return status;
+		}
+		
+		public void setStatus (String status) {
+			this.status = status;
+		}
+		
+		public Object getCancelledAt () {
+			return cancelledAt;
+		}
+		
+		public void setCancelledAt (Object cancelledAt) {
+			this.cancelledAt = cancelledAt;
+		}
+		
+		public Object getCancelledWithinFreeWindow () {
+			return cancelledWithinFreeWindow;
+		}
+		
+		public void setCancelledWithinFreeWindow (Object cancelledWithinFreeWindow) {
+			this.cancelledWithinFreeWindow = cancelledWithinFreeWindow;
+		}
+		
+	}
+	
+	public static class TimeSlot {
+		private String slotId;
+		private String psychologistId;
+		private String specializationId;
+		private String startTime;
+		private long durationMinutes;
+		private String type;
+		private long price;
+		
+		public String getSlotId () {
+			return slotId;
+		}
+		
+		public void setSlotId (String slotId) {
+			this.slotId = slotId;
+		}
+		
+		public String getPsychologistId () {
+			return psychologistId;
+		}
+		
+		public void setPsychologistId (String psychologistId) {
+			this.psychologistId = psychologistId;
+		}
+		
+		public String getSpecializationId () {
+			return specializationId;
+		}
+		
+		public void setSpecializationId (String specializationId) {
+			this.specializationId = specializationId;
+		}
+		
+		public String getStartTime () {
+			return startTime;
+		}
+		
+		public void setStartTime (String startTime) {
+			this.startTime = startTime;
+		}
+		
+		public long getDurationMinutes () {
+			return durationMinutes;
+		}
+		
+		public void setDurationMinutes (long durationMinutes) {
+			this.durationMinutes = durationMinutes;
+		}
+		
+		public String getType () {
+			return type;
+		}
+		
+		public void setType (String type) {
+			this.type = type;
+		}
+		
+		public long getPrice () {
+			return price;
+		}
+		
+		public void setPrice (long price) {
+			this.price = price;
+		}
+	}
+	
+	public static class Client {
+		private String clientId;
+		private String name;
+		private String email;
+		private String phone;
+		
+		public String getClientId () {
+			return clientId;
+		}
+		
+		public void setClientId (String clientId) {
+			this.clientId = clientId;
+		}
+		
+		public String getName () {
+			return name;
+		}
+		
+		public void setName (String name) {
+			this.name = name;
+		}
+		
+		public String getEmail () {
+			return email;
+		}
+		
+		public void setEmail (String email) {
+			this.email = email;
+		}
+		
+		public String getPhone () {
+			return phone;
+		}
+		
+		public void setPhone (String phone) {
+			this.phone = phone;
+		}
+	}
+	
+	public static class Psychologist {
+		private String psychologistId;
+		private String name;
+		private String email;
+		private List<String> specializationIds;
+		private boolean active;
+		
+		public String getPsychologistId () {
+			return psychologistId;
+		}
+		
+		public void setPsychologistId (String psychologistId) {
+			this.psychologistId = psychologistId;
+		}
+		
+		public String getName () {
+			return name;
+		}
+		
+		public void setName (String name) {
+			this.name = name;
+		}
+		
+		public String getEmail () {
+			return email;
+		}
+		
+		public void setEmail (String email) {
+			this.email = email;
+		}
+		
+		public List<String> getSpecializationIds () {
+			return specializationIds;
+		}
+		
+		public void setSpecializationIds (List<String> specializationIds) {
+			this.specializationIds = specializationIds;
+		}
+		
+		public boolean isActive () {
+			return active;
+		}
+		
+		public void setActive (boolean active) {
+			this.active = active;
+		}
+	}
+	
+	public static class Specialization {
+		private String specId;
+		private String name;
+		private String description;
+		private boolean active;
+		
+		public String getSpecId () {
+			return specId;
+		}
+		
+		public void setSpecId (String specId) {
+			this.specId = specId;
+		}
+		
+		public String getName () {
+			return name;
+		}
+		
+		public void setName (String name) {
+			this.name = name;
+		}
+		
+		public String getDescription () {
+			return description;
+		}
+		
+		public void setDescription (String description) {
+			this.description = description;
+		}
+		
+		public boolean isActive () {
+			return active;
+		}
+		
+		public void setActive (boolean active) {
+			this.active = active;
+		}
 	}
-}
-
-class Psychologist {
-	private String psychologistId;
-	private String name;
-	private String email;
-	private List<String> specializationIds;
-	private boolean active;
 	
-	public String getPsychologistId () {
-		return psychologistId;
-	}
-	
-	public void setPsychologistId (String psychologistId) {
-		this.psychologistId = psychologistId;
-	}
-	
-	public String getName () {
-		return name;
-	}
-	
-	public void setName (String name) {
-		this.name = name;
-	}
-	
-	public String getEmail () {
-		return email;
-	}
-	
-	public void setEmail (String email) {
-		this.email = email;
-	}
-	
-	public List<String> getSpecializationIds () {
-		return specializationIds;
-	}
-	
-	public void setSpecializationIds (List<String> specializationIds) {
-		this.specializationIds = specializationIds;
-	}
-	
-	public boolean isActive () {
-		return active;
-	}
-	
-	public void setActive (boolean active) {
-		this.active = active;
-	}
-}
-
-class Specialization {
-	private String specId;
-	private String name;
-	private String description;
-	private boolean active;
-	
-	public String getSpecId () {
-		return specId;
-	}
-	
-	public void setSpecId (String specId) {
-		this.specId = specId;
-	}
-	
-	public String getName () {
-		return name;
-	}
-	
-	public void setName (String name) {
-		this.name = name;
-	}
-	
-	public String getDescription () {
-		return description;
-	}
-	
-	public void setDescription (String description) {
-		this.description = description;
-	}
-	
-	public boolean isActive () {
-		return active;
-	}
-	
-	public void setActive (boolean active) {
-		this.active = active;
-	}
 }

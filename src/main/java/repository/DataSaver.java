@@ -1,8 +1,41 @@
 package repository;
 
+import java.io.*;
 import java.util.List;
 
-public class DataSaver {
+import com.google.gson.Gson;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.stream.JsonReader;
 
+import java.nio.charset.StandardCharsets;
+
+public class DataSaver {
+	
+	private RootObject readJson () throws FileNotFoundException {
+		
+		Gson gson = new Gson ();
+		
+		String filename = "src/main/resources/data.json";
+		
+		try (JsonReader reader = new JsonReader(new FileReader(filename))){
+			
+			return gson.fromJson(reader, RootObject.class);
+		}
+		catch (IOException e){
+			throw new IllegalStateException ("Data loading was unsuccessful!", e);
+		}
+		
+	}
+	
+	public void load() throws FileNotFoundException {
+		RootObject data = readJson ();
+		
+		for (RootObject.Specialization specialization: data.getSpecializations ()){
+			System.out.println (specialization.getSpecId ());
+			System.out.println (specialization.getName ());
+			System.out.println (specialization.getDescription ());
+			System.out.println (specialization.isActive ());
+		}
+	}
 	
 }

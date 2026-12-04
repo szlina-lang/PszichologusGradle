@@ -77,7 +77,7 @@ public class TimeSlot implements Serializable {
 		return active;
 	}
 	public boolean isBookable() {
-		return LocalDateTime.now ().isBefore (getStartTime ());
+		return isActive () && !isBooked () && LocalDateTime.now ().isBefore (getStartTime ());
 		
 	}
 	

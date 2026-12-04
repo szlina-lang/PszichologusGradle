@@ -7,6 +7,7 @@ import models.TimeSlot;
 import repository.PsychologistRepository;
 import repository.TimeSlotRepository;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -15,6 +16,9 @@ public class TimeSlotService {
 	private TimeSlotRepository timeSlotRepository = TimeSlotRepository.getInstance ();
 	private PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
 	
+	public List<TimeSlot> list (){
+		return timeSlotRepository.list ();
+	}
 	
 	public TimeSlot createTimeSlot (Psychologist psychologist, Specialization spec, LocalDateTime start, int dur, ConsultationType type, int price) {
 		
@@ -51,6 +55,14 @@ public class TimeSlotService {
 	
 	public List<TimeSlot> getAllTimeSlotByPsychologist (Psychologist psychologist) {
 		return timeSlotRepository.searchTimeslotsByPsychologist (psychologist);
+	}
+	
+	public List<TimeSlot> getAllTimeSlotBySpecialization (Specialization specialization){
+		return timeSlotRepository.searchTimeslotsBySpecialization (specialization);
+	}
+	
+	public List<TimeSlot> getAllTimeSlotByDate (LocalDate date){
+		return timeSlotRepository.searchTimeslotsByDate (date);
 	}
 	
 }

@@ -17,6 +17,10 @@ public class PsychologistService {
 		psychologistRepository.add(p);
 		return p;
 	}
+	
+	public List<Psychologist> listAllPsychologist (){
+		return psychologistRepository.getAllPsychologist ();
+	}
 	public void modifyPsychologistName(Psychologist p, String name){
 		if (name != null){
 			p.setName (name);

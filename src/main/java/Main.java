@@ -1,44 +1,38 @@
 import com.google.gson.Gson;
 import models.*;
-
 import java.util.Scanner;
-
 import repository.*;
-import service.BookingManagerService;
-import service.PsychologistService;
-import service.UserService;
-import service.TimeSlotService;
-
+import service.*;
 import java.time.LocalDateTime;
-
 
 /*static void serialize(){
 	Gson gson = new Gson ();
 	String content = "{}";
-	
 	gson.fromJson (content);
-}
->*/
-
-
+}*/
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
 public static void main (String[] args) throws FileNotFoundException {
-	System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-	
-	DataSaver dataSaver = new DataSaver();
-	dataSaver.load();
-	
+	System.setOut (new PrintStream (System.out, true, StandardCharsets.UTF_8));
+	//region JSON data loading
+	DataSaver dataSaver = new DataSaver ();
+	dataSaver.load ();
+	//endregion
+	//region user creation
 	UserService userService = new UserService ();
-	userService.createPsychologistUser (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"),"Ili1234" );
-	userService.createClientUser (ClientRepository.getInstance ().getClientById ("CLI01"),"hTomi5678");
-	
+	userService.createPsychologistUser (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"), "Ili1234");
+	userService.createClientUser (ClientRepository.getInstance ().getClientById ("CLI01"), "hTomi5678");
+	//endregion
+	//region service init
 	Scanner input = new Scanner (System.in);
 	PsychologistService psychologistService = new PsychologistService ();
 	TimeSlotService timeSlotService = new TimeSlotService ();
 	BookingManagerService bookingManagerService = new BookingManagerService ();
+	WaitingListService waitingListService = new WaitingListService ();
+	SpecializationService specializationService = new SpecializationService ();
+	StatisticsService statisticsService = new StatisticsService ();
+	//endregion
 	
 	System.out.println ("Welcome to Magic orb clinic!");
 	//region user
@@ -48,7 +42,7 @@ public static void main (String[] args) throws FileNotFoundException {
 		System.out.println ("1 - Admin");
 		System.out.println ("2 - Psychologist");
 		System.out.println ("3 - Client");
-		System.out.println ("4 - Exit");
+		System.out.println ("4 - Close Application");
 		
 		String szerepkor = input.nextLine ();
 		switch (szerepkor) {
@@ -59,7 +53,7 @@ public static void main (String[] args) throws FileNotFoundException {
 				psychologistMenu (input, psychologistService, timeSlotService, bookingManagerService);
 				break;
 			case "3":
-				ClientMenu (input);
+				ClientMenu (input,bookingManagerService, timeSlotService, waitingListService, psychologistService, specializationService);
 				break;
 			case "4":
 				System.out.println ("Goodbye!");
@@ -70,11 +64,9 @@ public static void main (String[] args) throws FileNotFoundException {
 		}
 	}
 	//endregion user
-	
-	
 }
 
-//region admin
+
 private static void adminMenu (Scanner input) {
 
 }
@@ -83,7 +75,7 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 	System.out.println ("Please enter your username!");
 	UserService us = new UserService ();
 	List<User> psychologistUsers = us.userRepository.getPsychologistUserList ();
-	for (int i = 0; i <psychologistUsers.size (); i++){
+	for (int i = 0; i < psychologistUsers.size (); i++) {
 		System.out.println ((i) + " - " + psychologistUsers.get (i).getUsername ());
 	}
 	int username;
@@ -91,12 +83,10 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 	try {
 		username = Integer.parseInt (input.nextLine ());
 		user = psychologistUsers.get (username);
-	}
-	catch (NumberFormatException e){
+	} catch (NumberFormatException e) {
 		System.out.println ("Please enter a number listed above");
 		return;
-	}
-	catch (IndexOutOfBoundsException e){
+	} catch (IndexOutOfBoundsException e) {
 		System.out.println ("Please enter a number listed above!");
 		return;
 	}
@@ -104,13 +94,14 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 	String id = user.getUserId ();
 	Psychologist bejelentkezettPsychologist = us.psychologistRepository.getPsychologistById (id);
 	
-	System.out.println ("Hello, " + bejelentkezettPsychologist.getPsycholigistName ()+ "!");
+	System.out.println ("Hello, " + bejelentkezettPsychologist.getPsycholigistName () + "!");
 	boolean inPsychologistMenu = true;
 	while (inPsychologistMenu) {
 		System.out.println ("What would you like to do?");
 		System.out.println ("1 - Create a new time slot");
 		System.out.println ("2 - View my appointments and time slots");
-		System.out.println ("3 - Logout");
+		System.out.println ("3 - Inactivate a time slot");
+		System.out.println ("4 - Logout");
 		
 		String psychologistTevekenyseg = input.nextLine ();
 		switch (psychologistTevekenyseg) {
@@ -121,6 +112,9 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 				TimeSlotAndAppointmentViewer (input, bookingManagerService, bejelentkezettPsychologist, timeSlotService);
 				break;
 			case "3":
+				TimeSlotInactivatorSite (input, bejelentkezettPsychologist, timeSlotService);
+				break;
+			case "4":
 				inPsychologistMenu = false;
 				break;
 			default:
@@ -222,8 +216,7 @@ private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelen
 	LocalDateTime startTime;
 	try {
 		startTime = LocalDateTime.of (year, month, day, hour, minute);
-	}
-	catch (DateTimeException e){
+	} catch (DateTimeException e) {
 		System.out.println ("The entered date doesn't exist (e.g feb 31), please check it and enter the date again!");
 		return;
 	}
@@ -238,13 +231,13 @@ private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelen
 	possibleDurations.add (80);
 	possibleDurations.add (110);
 	kiVanValasztvaADuration = false;
-	while (!kiVanValasztvaADuration){
+	while (!kiVanValasztvaADuration) {
 		System.out.println ("Please select the duration of the time slot:");
-		for (int i= 0; i <possibleDurations.size (); i++){
+		for (int i = 0; i < possibleDurations.size (); i++) {
 			System.out.println (i + " - " + possibleDurations.get (i) + " minute");
 		}
 		int valasztottDuration = Integer.parseInt (input.nextLine ());
-		if (valasztottDuration >= 0 && valasztottDuration <= possibleDurations.size ()){
+		if (valasztottDuration >= 0 && valasztottDuration <= possibleDurations.size ()) {
 			duration = possibleDurations.get (valasztottDuration);
 			kiVanValasztvaADuration = true;
 		}
@@ -255,16 +248,16 @@ private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelen
 	//endregion
 	//region type
 	boolean kiVanValasztvaAType = false;
-	List<ConsultationType> possibleTypes =  List.of (ConsultationType.values ());
+	List<ConsultationType> possibleTypes = List.of (ConsultationType.values ());
 	ConsultationType type = null;
 	
-	while (!kiVanValasztvaAType){
+	while (!kiVanValasztvaAType) {
 		System.out.println ("Please select the type of consultation");
-		for (int i =0; i<possibleTypes.size (); i++){
-			System.out.println (i + " - "+ possibleTypes.get (i));
+		for (int i = 0; i < possibleTypes.size (); i++) {
+			System.out.println (i + " - " + possibleTypes.get (i));
 		}
 		int valasztottType = Integer.parseInt (input.nextLine ());
-		if (valasztottType == 0 || valasztottType == 1){
+		if (valasztottType == 0 || valasztottType == 1) {
 			type = possibleTypes.get (valasztottType);
 			kiVanValasztvaAType = true;
 		}
@@ -279,10 +272,10 @@ private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelen
 	int price = 0;
 	megVanAdvaAPrice = false;
 	
-	while (!megVanAdvaAPrice){
+	while (!megVanAdvaAPrice) {
 		System.out.println ("Please enter the price of the time slot! (between 9000 and 45000");
 		int givenPrice = Integer.parseInt (input.nextLine ());
-		if (givenPrice>=9000 && givenPrice<=45000){
+		if (givenPrice >= 9000 && givenPrice <= 45000) {
 			price = givenPrice;
 			megVanAdvaAPrice = true;
 		}
@@ -301,8 +294,7 @@ private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelen
 		System.out.println ("Specialization: " + newTimeSlot.getSpecialization ().getName ());
 		System.out.println ("Time: " + newTimeSlot.getStartTime () + " - " + newTimeSlot.getSessionEndTime () + " ");
 		System.out.println ("Type: " + newTimeSlot.getType ());
-	}
-	catch (IllegalStateException e){
+	} catch (IllegalStateException e) {
 		System.out.println (e.getMessage ());
 		return;
 	}
@@ -312,19 +304,19 @@ private static void TimeSlotAndAppointmentViewer (Scanner input, BookingManagerS
 	
 	
 	boolean viewer = true;
-	while (viewer){
+	while (viewer) {
 		System.out.println ("What would you like to see?");
 		System.out.println ("1 - My active bookings");
 		System.out.println ("2 - My time slots");
 		System.out.println ("3 - Back");
 		
 		String viewChoice = input.nextLine ();
-		switch (viewChoice){
+		switch (viewChoice) {
 			case "1":
-				bookingViewer(input, bejelentkezettPsychologist, bookingManagerService);
+				bookingViewer (input, bejelentkezettPsychologist, bookingManagerService);
 				break;
 			case "2":
-				timeSlotViewer(input, timeSlotService, bookingManagerService, bejelentkezettPsychologist);
+				timeSlotViewer (input, timeSlotService, bookingManagerService, bejelentkezettPsychologist);
 				break;
 			case "3":
 				viewer = false;
@@ -335,22 +327,25 @@ private static void TimeSlotAndAppointmentViewer (Scanner input, BookingManagerS
 	}
 }
 
-private static void bookingViewer (Scanner input, Psychologist bejelentkezettPsychologist,BookingManagerService bookingManagerService) {
+private static void bookingViewer (Scanner input, Psychologist bejelentkezettPsychologist, BookingManagerService bookingManagerService) {
 	
 	boolean bookingViewerUsed = true;
 	
-	while (bookingViewerUsed){
+	while (bookingViewerUsed) {
 		List<Booking> bookings = bookingManagerService.getAllActiveBookingByPsychologist (bejelentkezettPsychologist);
-		if (bookings.isEmpty ()){
+		if (bookings.isEmpty ()) {
 			System.out.println ("Currently you don't have any bookings");
 			return;
 		}
-		for (Booking booking : bookings){
-			System.out.println (booking);
+		for (Booking booking : bookings) {
+			System.out.println (booking.getBookingId () + " | " + booking.getTimeSlot ().getSpecialization ().getName ()
+					+ " | " + booking.getTimeSlot ().getStartTime () + " - " + booking.getTimeSlot ().getSessionEndTime ()
+					+ " | " + booking.getTimeSlot ().getType () + " | " + booking.getStatus ());
+			System.out.println ("By: " + booking.getClient ().getName () + " | At: " + booking.getBookedAt ());
 		}
 		System.out.println ("Press 0 to go back");
 		String backpress = input.nextLine ();
-		if (backpress.equalsIgnoreCase ("0")){
+		if (backpress.equalsIgnoreCase ("0")) {
 			bookingViewerUsed = false;
 		}
 		else {
@@ -364,36 +359,177 @@ private static void timeSlotViewer (Scanner input, TimeSlotService timeSlotServi
 	
 	boolean timeSlotViewerUsed = true;
 	
-	while (timeSlotViewerUsed){
+	while (timeSlotViewerUsed) {
 		List<Booking> bookings = bookingManagerService.getAllActiveBookingByPsychologist (bejelentkezettPsychologist);
 		List<TimeSlot> timeSlots = timeSlotService.getAllTimeSlotByPsychologist (bejelentkezettPsychologist);
-		int tsdb = timeSlotService.getAllTimeSlotByPsychologist (bejelentkezettPsychologist).size ();
-		System.out.println (tsdb);
 		
-		if (timeSlots.isEmpty ()){
+		
+		if (timeSlots.isEmpty ()) {
 			System.out.println ("You currently don't have any time slots open.");
 			return;
 		}
 		
-		for (TimeSlot timeSlot: timeSlots){
-			System.out.println (timeSlot/*.getSlotId ()+ " " + timeSlot.getSpecialization () + " " + timeSlot.getStartTime ()+"-"+timeSlot.getSessionEndTime ()) + " " + timeSlot.getType ()+ " "+ timeSlot.getPrice ()*/);
+		for (TimeSlot timeSlot : timeSlots) {
+			System.out.println (timeSlot.getSlotId () + " | " + timeSlot.getSpecialization ().getName ()
+					+ " | " + timeSlot.getStartTime () + " - " + timeSlot.getSessionEndTime () + " | " + timeSlot.getType ()
+					+ " | " + timeSlot.getPrice ());
 			boolean booked = false;
-			for (Booking booking : bookings){
-				if (booking.getTimeSlot ().getSlotId ().equalsIgnoreCase (timeSlot.getSlotId ())){
-					System.out.println ("this time slot was booked: "+ booking);
-					booked=true;
-					timeSlotViewerUsed = false;
+			for (Booking booking : bookings) {
+				if (booking.getTimeSlot ().getSlotId ().equalsIgnoreCase (timeSlot.getSlotId ())) {
+					System.out.println ("This time slot was booked: " + booking.getBookingId () + " | Is: " + booking.getStatus ()
+							+ " | By: " + booking.getClient ().getName () + " | At: " + booking.getBookedAt ());
+					booked = true;
 				}
 			}
-			if (!booked){
+			if (!booked) {
 				System.out.println ("This time slot is not booked yet");
+			}
+			System.out.println ("Press 0 to go back");
+			String backpress = input.nextLine ();
+			if (backpress.equalsIgnoreCase ("0")) {
+				timeSlotViewerUsed = false;
+			}
+			else {
+				System.out.println ("You have to press 0 to go back.");
 			}
 		}
 	}
-	
 }
 
+private static void TimeSlotInactivatorSite (Scanner input, Psychologist bejelentkezettPsychologist, TimeSlotService timeSlotService) {
+	boolean timeSlotInactivatorRuns= true;
+	
+	while (timeSlotInactivatorRuns){
+		List<TimeSlot> timeSlots = timeSlotService.getAllTimeSlotByPsychologist (bejelentkezettPsychologist);
+		
+		
+		if (timeSlots.isEmpty ()) {
+			System.out.println ("You currently don't have any time slots open.");
+			return;
+		}
+		int i;
+		for (i =0 ; i<timeSlots.size (); i++) {
+			System.out.println (i + " - "+ timeSlots.get (i).getSlotId () + " | " + timeSlots.get (i).getSpecialization ().getName ()
+					+ " | " + timeSlots.get (i).getStartTime () + " - " + timeSlots.get (i).getSessionEndTime ());
+		}
+		System.out.println ("Which one would you like to inactivate?");
+		
+		int toBeInactivated = Integer.parseInt (input.nextLine ());
+		
+		timeSlots.get (toBeInactivated).setActive (false);
+		
+		if (timeSlots.get (toBeInactivated).isActive ()== false) {
+			System.out.println ("The selected time slot was successfully inactivated!");
+		}
+		else {
+			throw new IllegalStateException ("The selected time slot couldn't be inactivated");
+		}
+		
+		System.out.println ("Press 0 to go back");
+		String backpress = input.nextLine ();
+		if (backpress.equalsIgnoreCase ("0")) {
+			timeSlotInactivatorRuns = false;
+		}
+		else {
+			System.out.println ("You have to press 0 to go back.");
+		}
+	}
+}
 
-private static void ClientMenu (Scanner input) {
-	System.out.println ("Please select a time slot for your appointment");
+private static void ClientMenu (Scanner input, BookingManagerService bookingManagerService, TimeSlotService timeSlotService, WaitingListService waitingListService, PsychologistService psychologistService, SpecializationService specializationService) {
+	//region login
+	UserService us = new UserService ();
+	List<User> clientUsers = us.userRepository.getClientUserList ();
+	System.out.println ("Please select your username!");
+	for (int i = 0; i < clientUsers.size (); i++) {
+		System.out.println ((i) + " - " + clientUsers.get (i).getUsername ());
+	}
+	int username;
+	User user;
+	try {
+		username = Integer.parseInt (input.nextLine ());
+		user = clientUsers.get (username);
+	} catch (NumberFormatException e) {
+		System.out.println ("Please enter a number listed above");
+		return;
+	} catch (IndexOutOfBoundsException e) {
+		System.out.println ("Please enter a number listed above!");
+		return;
+	}
+	
+	String id = user.getUserId ();
+	Client bejelentkezettClient = us.clientRepository.getClientById (id);
+	System.out.println ("Hello, " + bejelentkezettClient.getName () + "!");
+	//endregion
+	boolean inClientMenu = true;
+	while (inClientMenu) {
+		System.out.println ("What would you like to do?");
+		System.out.println ("1 - Book an appointment");
+		System.out.println ("2 - Stand in a waiting list queue");
+		System.out.println ("3 - View my bookings and waiting list entries");
+		System.out.println ("4 - Logout");
+		
+		String clientTevekenyseg = input.nextLine ();
+		switch (clientTevekenyseg) {
+			case "1":
+				BookingSite(input, bejelentkezettClient, timeSlotService, psychologistService, specializationService);
+				break;
+			case "2":
+				WaitingListSite(input, bookingManagerService, waitingListService);
+				break;
+			case "3":
+				 BookingaAndWaitingListViewer(input, bookingManagerService, bejelentkezettClient, timeSlotService);
+				break;
+			case "4":
+				inClientMenu = false;
+				break;
+			default:
+				System.out.println ("Please enter the number corresponding to the activity you would like to do!");
+		}
+	}
+}
+
+private static void BookingSite (Scanner input, Client bejelentkezettClient, TimeSlotService timeSlotService, PsychologistService psychologistService, SpecializationService specializationService) {
+	List<TimeSlot> timeSlots = timeSlotService.list ();
+	List<Psychologist> psychologists = psychologistService.listAllPsychologist ();
+	List<Specialization> specializations = specializationService.getSpecializations ();
+	boolean bookingSiteMenu= true;
+	while (bookingSiteMenu){
+		System.out.println ("Would you like to search by:");
+		System.out.println ("1 - Psychologist");
+		System.out.println ("2 - Specializations");
+		System.out.println ("3 - Date");
+		
+		String searchParameter = input.nextLine ();
+		switch (searchParameter){
+			case "1":
+				System.out.println ("Which psychologist would you like to select?");
+				int i;
+				for (i =0 ; i< psychologists.size (); i++) {
+					System.out.println (i + " - "+ psychologists.get (i).getPsycholigistName ());
+				}
+				int selectedPsychologist = Integer.parseInt (input.nextLine ());
+				Psychologist keresendoPsychologist = psychologists.get (selectedPsychologist);
+				List<TimeSlot> timeSlotsofAPsychologist = timeSlotService.getAllTimeSlotByPsychologist (keresendoPsychologist);
+				for (TimeSlot timeSlot: timeSlotsofAPsychologist) {
+					System.out.println (timeSlot.getPsychologist ().getPsycholigistName () +" | "+ timeSlot.getSpecialization ().getName ()+ " | "
+							+ timeSlot.getStartTime ()+ "-"+ timeSlot.getSessionEndTime ()+" | "+ timeSlot.getType ());
+					System.out.println ("Price: "+ timeSlot.getPrice () + " Ft");
+				}
+				break;
+			case "2":
+				break;
+			case "3":
+				break;
+				
+		}
+	}
+}
+
+private static void WaitingListSite (Scanner input, BookingManagerService bookingManagerService, WaitingListService waitingListService) {
+
+}
+
+private static void BookingaAndWaitingListViewer (Scanner input, BookingManagerService bookingManagerService, Client bejelentkezettClient, TimeSlotService timeSlotService) {
+
 }

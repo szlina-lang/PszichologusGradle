@@ -10,8 +10,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 public class TimeSlotRepository {
-	protected TimeSlotRepository () {
-	}
+	protected TimeSlotRepository () {}
 	
 	private static final TimeSlotRepository instance = new TimeSlotRepository ();
 	

@@ -64,5 +64,11 @@ public class TimeSlotService {
 	public List<TimeSlot> getAllTimeSlotByDate (LocalDate date){
 		return timeSlotRepository.searchTimeslotsByDate (date);
 	}
+	public List<TimeSlot> getAllBookableTimeSlot(){
+		return timeSlotRepository.getBookableTimeSlots ();
+	}
+	public List<TimeSlot> getAllBookableTimeSlotByPsychologist (Psychologist p){
+		return timeSlotRepository.searchBookableTimeSlotsByPsychologist (p);
+	}
 	
 }

@@ -1,10 +1,12 @@
 package repository;
 
+import models.Psychologist;
 import models.Specialization;
 import models.TimeSlot;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class SpecializationRepository {
 	public SpecializationRepository () {
@@ -29,4 +31,12 @@ public class SpecializationRepository {
 	public List<Specialization> getActiveSpecializations () {
 		return specList.stream ().filter (Specialization::isActive).toList ();
 	}
+	public Specialization getSpecializationById (String specializationId) {
+		try {
+			return specList.stream ().filter (s -> specializationId.equals ( s.getSpecId ())).findFirst ().get ();
+		} catch (NoSuchElementException e) {
+			throw new IllegalArgumentException ("There wasn't any match found for this id: " + specializationId, e);
+		}
+	}
+	
 }

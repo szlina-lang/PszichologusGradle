@@ -40,7 +40,7 @@ public class TimeSlot implements Serializable {
 	}
 	
 	public void setBooked(boolean booked){
-		this.booked = true;
+		this.booked = booked;
 	}
 	
 	public LocalDateTime getStartTime(){
@@ -71,7 +71,7 @@ public class TimeSlot implements Serializable {
 		return booked;
 	}
 	public boolean vanAtfedes(TimeSlot otherTS) {
-		return getStartTime().isBefore (otherTS.getSessionEndTime ()) || otherTS.getStartTime().isBefore (getSessionEndTime ());
+		return getStartTime().isBefore (otherTS.getSessionEndTime ()) && otherTS.getStartTime().isBefore (getSessionEndTime ());
 	}
 	public boolean isActive () {
 		return active;

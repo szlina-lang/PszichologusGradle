@@ -32,4 +32,7 @@ public class ClientRepository {
 		}
 		
 	}
+	public void add(Client client){
+		clientList.add (client);
+	}
 }

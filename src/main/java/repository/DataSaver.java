@@ -49,7 +49,18 @@ public class DataSaver {
 		//endregion
 		
 		//region repo
-		
+		SpecializationRepository specializationRepository = SpecializationRepository.getInstance ();
+		for (Specialization specialization: specializations){
+			specializationRepository.add (specialization);
+		}
+		PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
+		for (Psychologist psychologist : psychologists){
+			psychologistRepository.add (psychologist);
+		}
+		ClientRepository clientRepository = ClientRepository.getInstance ();
+		for (Client client : clients){
+			clientRepository.a
+		}
 		//endregion
 	}
 	

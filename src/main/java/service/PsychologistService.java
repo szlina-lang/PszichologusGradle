@@ -6,6 +6,7 @@ import repository.PsychologistRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class PsychologistService {
 	public PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();

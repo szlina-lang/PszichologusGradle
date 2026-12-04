@@ -4,6 +4,7 @@ import models.Specialization;
 import repository.SpecializationRepository;
 
 import java.util.List;
+import java.util.UUID;
 
 public class SpecializationService {
 	public SpecializationRepository specializationRepository = new SpecializationRepository ();

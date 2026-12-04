@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 
 public class WaitingListService {
 	public WaitingListRepository waitingListRepository;
@@ -26,18 +27,9 @@ public class WaitingListService {
 				.sorted (Comparator.comparing (WaitingListItem::getCreatedAt)).toList ();
 	}
 	
-	public List<WaitingListItem> getSortedMatchingWLItems (TimeSlot timeSlot){
+	public List<WaitingListItem> getSortedMatchingWLItems (TimeSlot timeSlot) {
 		return sortWLItemsByCreation (waitingListRepository.searchWLByMatchingTimeSlots (timeSlot));
 	}
-	
-	
-	/*public void selectedPsychologist(Psychologist psychologist){
-		waitingListItem.setPsychologist (psychologist);
-	}
-	
-	public void selectedSpecialization(Specialization specialization){
-		waitingListItem.setSpecialization (specialization);
-	}   */
 	
 	public boolean eligableToWaitingList (WaitingListItem wl) {
 		return true;
@@ -47,17 +39,21 @@ public class WaitingListService {
 		return waitingListRepository.searchWLByClient (client);
 	}
 	
-	public WaitingListItem jelentkezik (Client client, LocalDate preferredStartDate, LocalDate preferredEndDate, LocalDateTime createdAt, Psychologist psychologist, Specialization specialization) {
-		WaitingListItem newWaitingListEntry = new WaitingListItem (client, preferredStartDate, preferredEndDate, createdAt);
+	
+	public WaitingListItem jelentkezik (Client client, LocalDate start, LocalDate end, Psychologist psychologist, Specialization specialization) {
 		
-		if (newWaitingListEntry.isPsychologistSet () || newWaitingListEntry.isSpecializationSet ()) {
-			newWaitingListEntry.setStatus (WaitingListActivity.active);
-			if (newWaitingListEntry.isPsychologistSet () && waitingListRepository.vanMarActiveWL (client, psychologist)) {
-				newWaitingListEntry.setStatus (WaitingListActivity.inactive);
-				throw new IllegalStateException ("You already in the Waiting List queue for this Psychologist");
-			}
-			waitingListRepository.add (newWaitingListEntry);
+		if (psychologist == null && specialization == null){
+			throw new IllegalArgumentException ("Please select at least one psychologist or specialization");
 		}
+		
+		WaitingListItem newWaitingListEntry = new WaitingListItem (, client, psychologist, specialization, start, end, LocalDateTime.now (), WaitingListActivity.active);
+		
+		if (newWaitingListEntry.isPsychologistSet () && waitingListRepository.vanMarActiveWL (client, psychologist)) {
+			newWaitingListEntry.setStatus (WaitingListActivity.inactive);
+			throw new IllegalStateException ("You're already in the Waiting List queue for this Psychologist");
+		}
+		waitingListRepository.add (newWaitingListEntry);
+		
 		return newWaitingListEntry;
 	}
 	

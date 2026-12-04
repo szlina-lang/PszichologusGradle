@@ -11,8 +11,9 @@ import java.util.UUID;
 public class PsychologistService {
 	public PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
 	
-	public Psychologist createPsychologist(String pId, String name, String phone, String email, List<Specialization> specializations){
-		Psychologist p = new Psychologist (pId, name, phone, email, (ArrayList<Specialization>) specializations);
+	public Psychologist createPsychologist( String name, String phone, String email, List<Specialization> specializations){
+		String psychologistId = "PSY" + UUID.randomUUID ();
+		Psychologist p = new Psychologist (psychologistId, name, phone, email, (ArrayList<Specialization>) specializations);
 		psychologistRepository.add(p);
 		return p;
 	}

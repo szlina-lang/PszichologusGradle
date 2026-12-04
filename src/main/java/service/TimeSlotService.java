@@ -16,7 +16,7 @@ public class TimeSlotService {
 	private PsychologistRepository psySlotRepository = PsychologistRepository.getInstance ();
 	
 	
-	public TimeSlot createTimeSlot (String slotId, String psychologistId, Specialization spec, LocalDateTime start, int dur, ConsultationType type, int price) {
+	public TimeSlot createTimeSlot (String psychologistId, Specialization spec, LocalDateTime start, int dur, ConsultationType type, int price) {
 		var psychologist = psySlotRepository.getPsychologistById (psychologistId);
 		
 		if (!psychologist.isActive ()) {
@@ -28,6 +28,7 @@ public class TimeSlotService {
 		if (start.isBefore (LocalDateTime.now ())) {
 			throw new IllegalArgumentException ("You cannot create a timeslot for a time in the past");
 		}
+		String slotId = "SLOT" + UUID.randomUUID ();
 		TimeSlot newTimeSlot = new TimeSlot (slotId, psychologist.getPsychologistId (), spec, start, dur, type, price);
 		
 		for (TimeSlot marFelvett : timeSlotRepository.searchTimeslotsByPsychologist (psychologist)) {

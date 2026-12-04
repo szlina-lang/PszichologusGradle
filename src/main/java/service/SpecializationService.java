@@ -10,7 +10,7 @@ public class SpecializationService {
 	public SpecializationRepository specializationRepository = new SpecializationRepository ();
 	
 	public Specialization createSpecialization(String name, String description){
-		String specId = specializationRepository.generateSpecializationIdUponSlotCreation ();
+		String specId = "SPEC" + UUID.randomUUID ();
 		Specialization newSpec = new Specialization ( specId, name, description);
 		specializationRepository.add(newSpec);
 		return newSpec;

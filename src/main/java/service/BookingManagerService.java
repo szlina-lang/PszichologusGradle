@@ -64,7 +64,7 @@ public class BookingManagerService {
 			throw new IllegalStateException ("Currently you cannot book an appointment for the selected specialization field");
 		}
 		
-		String bookingId = BookingRepository.generateBookingIdUponBooking ();
+		String bookingId = "BOOK" + UUID.randomUUID ();
 		
 		Booking newBooking = new Booking (bookingId, timeSlot, client, LocalDateTime.now (), timeSlot.getPrice (), BookingStatus.confirmed, null, null);
 		

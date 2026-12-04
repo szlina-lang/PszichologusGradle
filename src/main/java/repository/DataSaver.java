@@ -186,7 +186,7 @@ public class DataSaver {
 			
 			String id = waitingListItem.getWaitId ();
 			Client client = searchClient (waitingListItem.getClientId (), clients);
-			Specialization spec = searchSpecialization (waitingListItem. (), specializations);
+			Specialization spec = searchSpecialization (waitingListItem.getSpecializationId (), specializations);
 			Psychologist p = searchPsychologist (waitingListItem.getPsychologistId (), psychologists);
 			
 			

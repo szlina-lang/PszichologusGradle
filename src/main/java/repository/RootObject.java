@@ -65,7 +65,7 @@ public class RootObject {
 		private String waitId;
 		private String clientId;
 		private String psychologistId;
-		private Object specializationId;
+		private String specializationId;
 		private String preferredStartDate;
 		private String preferredEndDate;
 		private String createdAt;
@@ -95,11 +95,11 @@ public class RootObject {
 			this.psychologistId = psychologistId;
 		}
 		
-		public Object getSpecializationId () {
+		public String getSpecializationId () {
 			return specializationId;
 		}
 		
-		public void setSpecializationId (Object specializationId) {
+		public void setSpecializationId (String specializationId) {
 			this.specializationId = specializationId;
 		}
 		

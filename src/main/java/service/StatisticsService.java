@@ -34,12 +34,12 @@ public class StatisticsService {
 	 */
 	public int sumBookingOfAPsychologistV2 (Psychologist p, LocalDate start, LocalDate end){
 		List<Booking> bookingsByPeriod = bookingRepository.searchBookingsByPeriod (start, end);
-		return bookingsByPeriod.stream ().filter (booking ->booking.getTimeSlot ().getPsychologistId ().equals (p))
+		return bookingsByPeriod.stream ().filter (booking ->booking.getTimeSlot ().getPsychologist ().equals (p))
 				.mapToInt (booking -> booking.getTimeSlot ().getDurationMinutes ()).sum ();
 	}
 	public int sumTimeSlotDurationInPeriodOfAPsychologist (Psychologist p, LocalDate start, LocalDate end) {
 		List <TimeSlot> timeSlotsByPeriod = timeSlotRepository.searchTimeSlotByPeriod (start, end);
-		return timeSlotsByPeriod.stream ().filter (timeSlot -> timeSlot.getPsychologistId ().equals (p))
+		return timeSlotsByPeriod.stream ().filter (timeSlot -> timeSlot.getPsychologist ().equals (p))
 				.mapToInt (TimeSlot::getDurationMinutes).sum ();
 	}
 	

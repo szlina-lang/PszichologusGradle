@@ -29,7 +29,7 @@ public class TimeSlotService {
 			throw new IllegalArgumentException ("You cannot create a timeslot for a time in the past");
 		}
 		String slotId = "SLOT" + UUID.randomUUID ();
-		TimeSlot newTimeSlot = new TimeSlot (slotId, psychologist.getPsychologistId (), spec, start, dur, type, price);
+		TimeSlot newTimeSlot = new TimeSlot (slotId, psychologist, spec, start, dur, type, price);
 		
 		for (TimeSlot marFelvett : timeSlotRepository.searchTimeslotsByPsychologist (psychologist)) {
 			if (marFelvett.isActive ()&& marFelvett.vanAtfedes (newTimeSlot)) {

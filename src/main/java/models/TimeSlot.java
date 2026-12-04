@@ -5,7 +5,7 @@ import java.time.*;
 public class TimeSlot implements Serializable {
 	private final Specialization specialization;
 	private final String slotId;
-	private final String psychologistId;
+	private final Psychologist psychologist;
 	private final LocalDateTime startTime;
 	private final int durationMinutes;
 	private final ConsultationType type;
@@ -14,10 +14,10 @@ public class TimeSlot implements Serializable {
 	private boolean active;
 	
 	
-	public TimeSlot (String slotId, String psychologistId, Specialization specialization, LocalDateTime startTime, int durationMinutes, ConsultationType type, int price) {
+	public TimeSlot (String slotId, Psychologist psychologist, Specialization specialization, LocalDateTime startTime, int durationMinutes, ConsultationType type, int price) {
 		this.specialization = specialization;
 		this.slotId = slotId;
-		this.psychologistId = psychologistId;
+		this.psychologist = psychologist;
 		this.startTime = startTime;
 		this.durationMinutes = durationMinutes;
 		this.type = type;
@@ -47,8 +47,8 @@ public class TimeSlot implements Serializable {
 		return startTime;
 	}
 	
-	public String getPsychologistId () {
-		return psychologistId;
+	public Psychologist getPsychologist () {
+		return psychologist;
 	}
 	
 	public Specialization getSpecialization () {

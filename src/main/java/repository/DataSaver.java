@@ -61,7 +61,8 @@ public class DataSaver {
 		}
 		
 		List<TimeSlot> timeSlots = loadTimeSlots (data, (ArrayList<Psychologist>) psychologists, (ArrayList<Specialization>) specializations);
-		
+		List<Booking> bookings = loadBookings (data, (ArrayList<TimeSlot>) timeSlots,(ArrayList<Client>)clients);
+		List<>
 		
 	}
 	
@@ -141,7 +142,7 @@ public class DataSaver {
 			int duration = Math.toIntExact (timeSlot.getDurationMinutes ());
 			ConsultationType type = ConsultationType.valueOf (timeSlot.getType ());
 			
-			TimeSlot newTimeSlot = new TimeSlot (timeSlot.getSlotId (), p.getPsychologistId (), spec, start, duration, type, (int) timeSlot.getPrice ());
+			TimeSlot newTimeSlot = new TimeSlot (timeSlot.getSlotId (), p, spec, start, duration, type, (int) timeSlot.getPrice ());
 			timeSlots.add (newTimeSlot);
 		}
 		return timeSlots;

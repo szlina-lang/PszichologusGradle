@@ -35,7 +35,7 @@ public class BookingRepository {
 	
 	//Visszaadja az összes aktív foglalást, pszichológusonként
 	public List<Booking> searchActiveBookingByPsychologist (Psychologist p) {
-		return getActiveBookingList ().stream ().filter (booking -> Objects.equals (booking.getTimeSlot ().getPsychologistId (), p.getPsychologistId ())).toList ();
+		return getActiveBookingList ().stream ().filter (booking -> Objects.equals (booking.getTimeSlot ().getPsychologist ().getPsychologistId (), p.getPsychologistId ())).toList ();
 	}
 	
 	/*
@@ -55,7 +55,7 @@ public class BookingRepository {
 	
 	public List<Booking> searchBookingByPsychologist(Psychologist p){
 		return bookingList.stream ().filter
-				(booking -> booking.getTimeSlot ().getPsychologistId ().equals (p)).toList ();
+				(booking -> booking.getTimeSlot ().getPsychologist ().equals (p)).toList ();
 	}
 	
 	

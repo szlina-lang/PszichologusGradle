@@ -37,7 +37,7 @@ public class TimeSlotRepository {
 	//itt a jelenlegi időnél későbbi TimeSlotokat listázzuk, pszichológusonként
 	public List<TimeSlot> searchTimeslotsByPsychologist (Psychologist p) {
 		return getBookableTimeSlots ().stream ()
-				.filter (timeSlot -> Objects.equals (timeSlot.getPsychologistId (), p.getPsychologistId ())).toList ();
+				.filter (timeSlot -> Objects.equals (timeSlot.getPsychologist ().getPsychologistId (), p.getPsychologistId ())).toList ();
 	}
 	
 	//itt a jelenlegi időnél későbbi TimeSlotokat listázzuk, specializációnként
@@ -57,7 +57,7 @@ public class TimeSlotRepository {
 		return ts.stream ().filter
 					(timeSlot -> (!timeSlot.getStartTime ().toLocalDate ().isBefore (startDate))
 					&& (!timeSlot.getStartTime ().toLocalDate ().isAfter (endDate))
-					&& timeSlot.getPsychologistId ().equals (p)).toList ();
+					&& timeSlot.getPsychologist ().equals (p)).toList ();
 		
 		/*
 		itt kvázi csinálhatnám azt is, hogy a már pszichológusra rászűrt timeSlotokra szűrök még rá idő szerint

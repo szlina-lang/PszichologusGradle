@@ -112,7 +112,6 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 }
 
 private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelentkezettPsychologist, TimeSlotService timeSlotService) {
-	String slotId = TimeSlotRepository.getInstance ().generateSlotIdUponSlotCreation ();
 	
 	System.out.println ("Please select the specialization for the new time slot");
 	List<Specialization> psychologistSpecializations = bejelentkezettPsychologist.getPsychologistSpecializations ();
@@ -271,7 +270,7 @@ private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelen
 	
 	
 	
-	timeSlotService.createTimeSlot (slotId, bejelentkezettPsychologist.getPsychologistId (), chosenSpecialization, startTime, duration, type, price);
+	timeSlotService.createTimeSlot ( bejelentkezettPsychologist.getPsychologistId (), chosenSpecialization, startTime, duration, type, price);
 	System.out.println ("New time slot was created!");
 	
 	

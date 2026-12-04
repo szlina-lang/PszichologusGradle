@@ -195,8 +195,8 @@ public class RootObject {
 			this.status = status;
 		}
 		
-		public LocalDateTime getCancelledAt () {
-			return LocalDateTime.parse (cancelledAt);
+		public String getCancelledAt () {
+			return cancelledAt;
 		}
 		
 		public void setCancelledAt (String cancelledAt) {

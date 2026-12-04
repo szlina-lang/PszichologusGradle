@@ -3,8 +3,7 @@ package repository;
 import java.io.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonDeserializer;
@@ -12,7 +11,6 @@ import com.google.gson.stream.JsonReader;
 import models.*;
 
 import java.nio.charset.StandardCharsets;
-import java.util.NoSuchElementException;
 
 public class DataSaver {
 	
@@ -35,6 +33,7 @@ public class DataSaver {
 	public void load () throws FileNotFoundException {
 		RootObject data = readJson ();
 		
+		
 		//region loading
 		List<Specialization> specializations = loadSpecializations (data);
 		List<Psychologist> psychologists = loadPsychologists (data, specializations);
@@ -42,10 +41,6 @@ public class DataSaver {
 		List<TimeSlot> timeSlots = loadTimeSlots (data, psychologists, specializations);
 		List<Booking> bookings = loadBookings (data, timeSlots, clients);
 		List<WaitingListItem> waitingListItems = loadWaitingListItem (data, clients, psychologists, specializations);
-		//endregion
-		
-		//region validation
-		
 		//endregion
 		
 		//region repo
@@ -59,9 +54,24 @@ public class DataSaver {
 		}
 		ClientRepository clientRepository = ClientRepository.getInstance ();
 		for (Client client : clients){
-			clientRepository.a
+			clientRepository.add (client);
+		}
+		TimeSlotRepository timeSlotRepository = TimeSlotRepository.getInstance ();
+		for (TimeSlot timeSlot : timeSlots){
+			timeSlotRepository.add (timeSlot);
+		}
+		BookingRepository bookingRepository = BookingRepository.getInstance ();
+		for (Booking booking : bookings){
+			bookingRepository.add (booking);
+		}
+		WaitingListRepository waitingListRepository = WaitingListRepository.getInstance ();
+		for (WaitingListItem waitingListItem : waitingListItems){
+			waitingListRepository.add (waitingListItem);
 		}
 		//endregion
+		
+		System.out.println ("Data from JSON was successfully loaded!");
+		
 	}
 	
 	private List<Specialization> loadSpecializations (RootObject data) {
@@ -103,6 +113,7 @@ public class DataSaver {
 			Psychologist newPsychologist = new Psychologist (p.getPsychologistId (), p.getName (), p.getEmail (), p.getPhone (), psychologistSpecializations);
 			newPsychologist.setActive (p.isActive ());
 			psychologists.add (newPsychologist);
+			
 		}
 		return psychologists;
 	}
@@ -134,6 +145,12 @@ public class DataSaver {
 			
 			Specialization spec = searchSpecialization (timeSlot.getSpecializationId (), specList);
 			Psychologist p = searchPsychologist (timeSlot.getPsychologistId (), psychologists);
+			
+			if (!p.getPsychologistSpecializations().contains(spec)) {
+				throw new IllegalArgumentException(
+						"Specialization does not belong to the psychologist!"
+				);
+			}
 			
 			LocalDateTime start = LocalDateTime.parse (timeSlot.getStartTime ());
 			int duration = Math.toIntExact (timeSlot.getDurationMinutes ());
@@ -205,6 +222,14 @@ public class DataSaver {
 			WaitingListActivity status = WaitingListActivity.valueOf (waitingListItem.getStatus ());
 			
 			WaitingListItem newWaitingListItem = new WaitingListItem (id, client, p, spec, start, end, created, status);
+			
+			if (p == null && spec == null) {
+				throw new IllegalArgumentException("Invalid waiting list entry!");
+			}
+			
+			if (start.isAfter(end)) {
+				throw new IllegalArgumentException("Invalid date interval!");
+			}
 			waitingListItems.add (newWaitingListItem);
 		}
 		return waitingListItems;

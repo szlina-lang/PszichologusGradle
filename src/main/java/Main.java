@@ -3,9 +3,7 @@ import models.*;
 
 import java.util.Scanner;
 
-import repository.DataSaver;
-import repository.PsychologistRepository;
-import repository.TimeSlotRepository;
+import repository.*;
 import service.BookingManagerService;
 import service.PsychologistService;
 import service.UserService;
@@ -29,8 +27,14 @@ import java.time.LocalDateTime;
 
 public static void main (String[] args) throws FileNotFoundException {
 	System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+	
 	DataSaver dataSaver = new DataSaver();
 	dataSaver.load();
+	
+	UserService userService = new UserService ();
+	userService.createPsychologistUser (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"),"Ili1234" );
+	userService.createClientUser (ClientRepository.getInstance ().getClientById ("CLI01"),"hTomi5678");
+	
 	Scanner input = new Scanner (System.in);
 	PsychologistService psychologistService = new PsychologistService ();
 	TimeSlotService timeSlotService = new TimeSlotService ();
@@ -76,10 +80,11 @@ private static void adminMenu (Scanner input) {
 }
 
 private static void psychologistMenu (Scanner input, PsychologistService psychologistService, TimeSlotService timeSlotService, BookingManagerService bookingManagerService) {
-	System.out.println ("Please enter your username!");
+	System.out.println ("Please enter your username!(Ctrl C + V - Ili1234)");
 	String username = input.nextLine ();
 	
 	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername (username);
+	User user = se
 	if (bejelentkezettPsychologist == null) {
 		System.out.println ("No psychologist exists with this username. Please try again.");
 		return;

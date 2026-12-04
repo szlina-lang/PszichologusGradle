@@ -22,13 +22,13 @@ public class TimeSlot implements Serializable {
 		this.durationMinutes = durationMinutes;
 		this.type = type;
 		this.price = price;
-		booked = false;
-		active = true;
-		
-		
 	}
 	public LocalDateTime getSessionEndTime(){
 		return startTime.plusMinutes (durationMinutes);
+	}
+	
+	public void setActive (boolean active) {
+		this.active = active;
 	}
 	
 	public void setInactive(boolean active){

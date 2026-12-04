@@ -30,6 +30,8 @@ public class TimeSlotService {
 		}
 		String slotId = "SLOT" + UUID.randomUUID ();
 		TimeSlot newTimeSlot = new TimeSlot (slotId, psychologist, spec, start, dur, type, price);
+		newTimeSlot.setBooked (false);
+		newTimeSlot.setActive (true);
 		
 		for (TimeSlot marFelvett : timeSlotRepository.searchTimeslotsByPsychologist (psychologist)) {
 			if (marFelvett.isActive ()&& marFelvett.vanAtfedes (newTimeSlot)) {

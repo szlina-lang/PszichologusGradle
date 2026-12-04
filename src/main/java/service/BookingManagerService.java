@@ -27,6 +27,8 @@ public class BookingManagerService {
 		b.setStatus (BookingStatus.cancelled);
 		b.setCancelledAt (now);
 		b.setCancelledWithinFreeWindow (true);
+		b.getTimeSlot ().setBooked (false);
+		
 		
 		offerTimeSlotOfCancelledBookingToWaitingList (b.getTimeSlot ());
 	}

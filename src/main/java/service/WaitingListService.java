@@ -46,7 +46,8 @@ public class WaitingListService {
 			throw new IllegalArgumentException ("Please select at least one psychologist or specialization");
 		}
 		
-		WaitingListItem newWaitingListEntry = new WaitingListItem (, client, psychologist, specialization, start, end, LocalDateTime.now (), WaitingListActivity.active);
+		String waitId = "WAIT" + UUID.randomUUID ();
+		WaitingListItem newWaitingListEntry = new WaitingListItem (waitId, client, psychologist, specialization, start, end, LocalDateTime.now (), WaitingListActivity.active);
 		
 		if (newWaitingListEntry.isPsychologistSet () && waitingListRepository.vanMarActiveWL (client, psychologist)) {
 			newWaitingListEntry.setStatus (WaitingListActivity.inactive);

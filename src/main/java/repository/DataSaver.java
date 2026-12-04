@@ -172,11 +172,26 @@ public class DataSaver {
 			  int bookedPrice = Math.toIntExact (booking.getBookedPrice ());
 			  BookingStatus type = BookingStatus.valueOf (booking.getStatus ());
 			  LocalDateTime cancelledAt = booking.getCancelledAt ();
+			  Boolean freeWindow = booking.getCancelledWithinFreeWindow ();
 			  
-			  Booking newBooking = new Booking (booking.getBookingId (), timeSlot, client, bookedAt, bookedPrice, type, booking.getCancelledAt (), booking.getCancelledWithinFreeWindow ());
-			  
-			  
+			  Booking newBooking = new Booking (booking.getBookingId (), timeSlot, client, bookedAt, bookedPrice, type, cancelledAt, freeWindow);
+			  bookings.add (newBooking);
 		}
 		return bookings;
+	}
+	private List<WaitingListItem> loadWaitingListItem (RootObject data,ArrayList<Client> clients, ArrayList<Psychologist> psychologists, ArrayList<Specialization> specializations){
+		List<WaitingListItem> waitingListItems = new ArrayList<> ();
+		
+		for (RootObject.WaitingListItem waitingListItem : data.getWaitingList ()){
+			
+			String id = waitingListItem.getWaitId ();
+			Client client = searchClient (waitingListItem.getClientId (), clients);
+			Specialization spec = searchSpecialization (waitingListItem. (), specializations);
+			Psychologist p = searchPsychologist (waitingListItem.getPsychologistId (), psychologists);
+			
+			
+			WaitingListItem newWaitingListItem = new WaitingListItem (id, );
+		}
+		return waitingListItems;
 	}
 }

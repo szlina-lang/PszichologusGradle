@@ -13,11 +13,15 @@ public class WaitingListItem {
 	LocalDateTime createdAt;
 	public WaitingListActivity status;
 	
-	public WaitingListItem (Client client, LocalDate preferredStartDate, LocalDate preferredEndDate, LocalDateTime createdAt) {
+	public WaitingListItem (String waitId, Client client, Psychologist psychologist, Specialization specialization, LocalDate preferredStartDate, LocalDate preferredEndDate, LocalDateTime createdAt, WaitingListActivity status) {
+		this.waitId = waitId;
 		this.client = client;
+		this.psychologist = psychologist;
+		this.specialization = specialization;
 		this.preferredStartDate = preferredStartDate;
 		this.preferredEndDate = preferredEndDate;
-		createdAt = LocalDateTime.now ();
+		this.createdAt = createdAt;
+		this.status = status;
 	}
 	
 	public Client getClient () {

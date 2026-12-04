@@ -73,10 +73,4 @@ public class TimeSlotRepository {
 						&& (!timeSlot.getStartTime ().toLocalDate ().isAfter (end))).toList ();
 	}
 	
-	public String generateSlotIdUponSlotCreation () {
-		int i = 0;
-		String slotId = "SLOT10" + i + "C";
-		i++;
-		return slotId;
-	}
 }

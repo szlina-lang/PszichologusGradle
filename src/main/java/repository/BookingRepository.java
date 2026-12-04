@@ -28,15 +28,6 @@ public class BookingRepository {
 		bookingList.remove (b);
 	}
 	
-	public static String generateBookingIdUponBooking () {
-		
-		int i = 0;
-		i++;
-		bookingId = "BOOK50" + i + "C";
-		return bookingId;
-		
-	}
-	
 	//Visszaadja az összes aktív foglalást
 	public List<Booking> getActiveBookingList () {
 		return bookingList.stream ().filter (booking -> booking.getStatus ().equals (BookingStatus.confirmed)).toList ();

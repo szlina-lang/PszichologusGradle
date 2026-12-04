@@ -29,10 +29,4 @@ public class SpecializationRepository {
 	public List<Specialization> getActiveSpecializations () {
 		return specList.stream ().filter (Specialization::isActive).toList ();
 	}
-	public String generateSpecializationIdUponSlotCreation () {
-		int i = 0;
-		String slotId = "SPEC0" + i + "C";
-		i++;
-		return slotId;
-	}
 }

@@ -13,11 +13,11 @@ import java.util.UUID;
 
 public class TimeSlotService {
 	private TimeSlotRepository timeSlotRepository = TimeSlotRepository.getInstance ();
-	private PsychologistRepository psySlotRepository = PsychologistRepository.getInstance ();
+	private PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
 	
 	
-	public TimeSlot createTimeSlot (String psychologistId, Specialization spec, LocalDateTime start, int dur, ConsultationType type, int price) {
-		var psychologist = psySlotRepository.getPsychologistById (psychologistId);
+	public TimeSlot createTimeSlot (Psychologist psychologist, Specialization spec, LocalDateTime start, int dur, ConsultationType type, int price) {
+		
 		
 		if (!psychologist.isActive ()) {
 			throw new IllegalStateException ("The psychologist is inactive");

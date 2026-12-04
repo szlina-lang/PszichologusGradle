@@ -36,7 +36,7 @@ public class TimeSlotRepository {
 	
 	//itt a jelenlegi időnél későbbi TimeSlotokat listázzuk, pszichológusonként
 	public List<TimeSlot> searchTimeslotsByPsychologist (Psychologist p) {
-		return getBookableTimeSlots ().stream ()
+		return ts.stream ()
 				.filter (timeSlot -> Objects.equals (timeSlot.getPsychologist ().getPsychologistId (), p.getPsychologistId ())).toList ();
 	}
 	
@@ -49,7 +49,7 @@ public class TimeSlotRepository {
 	//itt a jelenlegi időnél későbbi TimeSlotokat listázzuk, a keresésnél megadott dátum szerint
 	public List<TimeSlot> searchTimeslotsByDate (LocalDate day) {
 		return getBookableTimeSlots ().stream ()
-				.filter (timeSlot -> timeSlot.getStartTime().toLocalDate ()== day).toList ();
+				.filter (timeSlot -> timeSlot.getStartTime().toLocalDate ().equals (day)).toList ();
 	}
 	
 	//Kihasználtsághoz: megadott időszak alatt hány idősávja volt egy pszichológusnak

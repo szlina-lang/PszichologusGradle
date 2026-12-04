@@ -1,6 +1,7 @@
 package repository;
 
 import java.io.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -188,9 +189,13 @@ public class DataSaver {
 			Client client = searchClient (waitingListItem.getClientId (), clients);
 			Specialization spec = searchSpecialization (waitingListItem.getSpecializationId (), specializations);
 			Psychologist p = searchPsychologist (waitingListItem.getPsychologistId (), psychologists);
+			LocalDate start = LocalDate.parse (waitingListItem.getPreferredStartDate ());
+			LocalDate end = LocalDate.parse (waitingListItem.getPreferredEndDate ());
+			LocalDateTime created = LocalDateTime.parse (waitingListItem.getCreatedAt ());
+			WaitingListActivity status = WaitingListActivity.valueOf (waitingListItem.getStatus ());
 			
-			
-			WaitingListItem newWaitingListItem = new WaitingListItem (id, );
+			WaitingListItem newWaitingListItem = new WaitingListItem (id,client, p, spec, start, end, created, status );
+			waitingListItems.add (newWaitingListItem);
 		}
 		return waitingListItems;
 	}

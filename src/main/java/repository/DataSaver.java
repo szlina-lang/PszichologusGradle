@@ -62,7 +62,7 @@ public class DataSaver {
 		
 		List<TimeSlot> timeSlots = loadTimeSlots (data, (ArrayList<Psychologist>) psychologists, (ArrayList<Specialization>) specializations);
 		List<Booking> bookings = loadBookings (data, (ArrayList<TimeSlot>) timeSlots,(ArrayList<Client>)clients);
-		List<>
+		List<WaitingListItem> waitingListItems = loadWaitingListItem (data,(ArrayList<Client>)clients, (ArrayList<Psychologist>) psychologists,(ArrayList<Specialization>) specializations );
 		
 	}
 	

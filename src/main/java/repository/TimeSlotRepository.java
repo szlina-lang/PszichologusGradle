@@ -27,7 +27,7 @@ public class TimeSlotRepository {
 			return ts.stream ().toList ();
 	}
 	
-	//ezzel listázzuk azokat a TimeSlotokat, amelyek időben később vannak, mint a jelenlegi idő
+	//ezzel listázzuk azokat a TimeSlotokat, amelyek időben később vannak, mint a jelenlegi idő + nem foglaltak és aktívak
 	public List<TimeSlot> getBookableTimeSlots () {
 		return ts.stream ().filter (TimeSlot::isBookable).toList ();
 	}

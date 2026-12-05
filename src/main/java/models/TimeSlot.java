@@ -31,10 +31,6 @@ public class TimeSlot implements Serializable {
 		this.active = active;
 	}
 	
-	public void setInactive(boolean active){
-		this.active = false;
-	}
-	
 	public String getSlotId () {
 		return slotId;
 	}

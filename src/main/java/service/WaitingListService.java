@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class WaitingListService {
-	public WaitingListRepository waitingListRepository;
+	public WaitingListRepository waitingListRepository = WaitingListRepository.getInstance ();
 	//public WaitingListItem waitingListItem;
 	public TimeSlotRepository timeSlotRepository;
 	//public TimeSlot timeSlot;

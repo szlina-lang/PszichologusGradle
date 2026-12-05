@@ -21,8 +21,11 @@ public class BookingManagerService {
 	
 	public void lemond (Booking b) {
 		LocalDateTime now = LocalDateTime.now ();
+		if (b.getStatus ()!= BookingStatus.confirmed){
+			throw new IllegalStateException ("Your booking is currently not in a confirmed status, therefore you cannot cancel it!");
+		}
 		if (!timeSlotService.isCancellable (b.getTimeSlot (), now)) {
-			throw new IllegalStateException ("The booking cannot be cancelled within 24 hours prior to the appointment");
+			throw new IllegalStateException ("The booking cannot be cancelled within 24 hours prior to the appointment!");
 		}
 		b.setStatus (BookingStatus.cancelled);
 		b.setCancelledAt (now);

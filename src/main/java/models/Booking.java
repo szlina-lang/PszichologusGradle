@@ -60,21 +60,20 @@ public class Booking {
 		this.status = status;
 		switch (status){
 			case cancelled:
-				timeSlot.setInactive (true);
 				timeSlot.setBooked (false);
 				this.cancelledAt = LocalDateTime.now ();
 				//el kellene menteni
 				System.out.println("Your appointment has been cancelled");
 				break;
 			case confirmed:
-				timeSlot.setInactive (false);
 				timeSlot.setBooked (true);
 				// el kellene menteni
 				System.out.println ("Your appointment is booked");
 				break;
 			case completed:
-				
+				timeSlot.setActive (false);
 			case no_show:
+				timeSlot.setActive (false);
 				break;
 				
 		}

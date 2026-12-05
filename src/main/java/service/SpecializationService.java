@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class SpecializationService {
-	public SpecializationRepository specializationRepository = new SpecializationRepository ();
+	public SpecializationRepository specializationRepository = SpecializationRepository.getInstance ();
 	
 	public Specialization createSpecialization(String name, String description){
 		String specId = "SPEC" + UUID.randomUUID ();

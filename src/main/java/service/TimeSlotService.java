@@ -57,7 +57,7 @@ public class TimeSlotService {
 		return timeSlotRepository.searchTimeslotsByPsychologist (psychologist);
 	}
 	
-	public List<TimeSlot> getAllTimeSlotBySpecialization (Specialization specialization){
+	public List<TimeSlot> getBookableTimeSlotBySpecialization (Specialization specialization){
 		return timeSlotRepository.searchTimeslotsBySpecialization (specialization);
 	}
 	

@@ -671,8 +671,7 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 		return;
 	}
 	
-	String id = user.getUserId ();
-	Psychologist bejelentkezettPsychologist = userService.psychologistRepository.getPsychologistById (id);
+	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername(user.getUsername());
 	
 	System.out.println ("Hello, " + bejelentkezettPsychologist.getPsycholigistName () + "!");
 	boolean inPsychologistMenu = true;

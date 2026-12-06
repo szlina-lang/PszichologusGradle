@@ -33,4 +33,6 @@ public class UserService {
 	public List<User> getAllPsychologistUser (){
 		return userRepository.getPsychologistUserList ();
 	}
+	
+	
 }

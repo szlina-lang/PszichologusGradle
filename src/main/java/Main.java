@@ -658,11 +658,10 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 	for (int i = 0; i < psychologistUsers.size (); i++) {
 		System.out.println ((i) + " - " + psychologistUsers.get (i).getUsername ());
 	}
-	int username;
-	User user;
+	int usernameNum;
+	
 	try {
-		username = Integer.parseInt (input.nextLine ());
-		user = psychologistUsers.get (username);
+		usernameNum = Integer.parseInt (input.nextLine ());
 	} catch (NumberFormatException e) {
 		System.out.println ("Please enter a number listed above");
 		return;
@@ -670,8 +669,9 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 		System.out.println ("Please enter a number listed above!");
 		return;
 	}
-	
-	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername(user.getUsername());
+	User user = psychologistUsers.get(usernameNum);
+	String username = user.getUsername();
+	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername(username);
 	
 	System.out.println ("Hello, " + bejelentkezettPsychologist.getPsycholigistName () + "!");
 	boolean inPsychologistMenu = true;

@@ -24,13 +24,13 @@ public static void main (String[] args) throws FileNotFoundException {
 	//endregion
 	//region user creation
 	UserService userService = new UserService ();
-	userService.createPsychologistUser (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"), "Ili1234");
+	User pUser = userService.createPsychologistUser (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"), "Ili1234");
 	userService.createClientUser (ClientRepository.getInstance ().getClientById ("CLI01"), "hTomi5678");
 	//endregion
 	//region time slot creation
 	TimeSlotService timeSlotService = new TimeSlotService ();
 	TimeSlot ts1 = timeSlotService.createTimeSlot (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"), SpecializationRepository.getInstance ().getSpecializationById ("SPEC01"), LocalDateTime.of (2027, 4, 12, 14, 0), 50, ConsultationType.personal, 18900);
-	timeSlotService.createTimeSlot (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"), SpecializationRepository.getInstance ().getSpecializationById ("SPEC02"), LocalDateTime.of (2027, 5, 13, 15, 0), 50, ConsultationType.personal, 18900);
+	TimeSlot ts2 = timeSlotService.createTimeSlot (PsychologistRepository.getInstance ().getPsychologistById ("PSY01"), SpecializationRepository.getInstance ().getSpecializationById ("SPEC02"), LocalDateTime.of (2027, 5, 13, 15, 0), 50, ConsultationType.personal, 18900);
 	//endregion
 	//region service init
 	Scanner input = new Scanner (System.in);
@@ -67,7 +67,7 @@ public static void main (String[] args) throws FileNotFoundException {
 				adminMenu (input, psychologistService, specializationService, statisticsService, bookingManagerService, timeSlotService);
 				break;
 			case "2":
-				psychologistMenu (input, psychologistService, timeSlotService, bookingManagerService);
+				psychologistMenu (input, psychologistService, timeSlotService, bookingManagerService, userService);
 				break;
 			case "3":
 				clientMenu (input, bookingManagerService, timeSlotService, waitingListService, psychologistService, specializationService);
@@ -651,10 +651,10 @@ private static void StatisticsMenu (Scanner input, StatisticsService statisticsS
 //endregion
 //endregion
 //region Psychologist
-private static void psychologistMenu (Scanner input, PsychologistService psychologistService, TimeSlotService timeSlotService, BookingManagerService bookingManagerService) {
+private static void psychologistMenu (Scanner input, PsychologistService psychologistService, TimeSlotService timeSlotService, BookingManagerService bookingManagerService, UserService userService) {
 	System.out.println ("Please enter your username!");
-	UserService us = new UserService ();
-	List<User> psychologistUsers = us.userRepository.getPsychologistUserList ();
+	
+	List<User> psychologistUsers = userService.userRepository.getPsychologistUserList ();
 	for (int i = 0; i < psychologistUsers.size (); i++) {
 		System.out.println ((i) + " - " + psychologistUsers.get (i).getUsername ());
 	}
@@ -672,7 +672,7 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 	}
 	
 	String id = user.getUserId ();
-	Psychologist bejelentkezettPsychologist = us.psychologistRepository.getPsychologistById (id);
+	Psychologist bejelentkezettPsychologist = userService.psychologistRepository.getPsychologistById (id);
 	
 	System.out.println ("Hello, " + bejelentkezettPsychologist.getPsycholigistName () + "!");
 	boolean inPsychologistMenu = true;

@@ -654,7 +654,7 @@ private static void StatisticsMenu (Scanner input, StatisticsService statisticsS
 private static void psychologistMenu (Scanner input, PsychologistService psychologistService, TimeSlotService timeSlotService, BookingManagerService bookingManagerService, UserService userService) {
 	System.out.println ("Please enter your username!");
 	
-	List<User> psychologistUsers = userService.userRepository.getPsychologistUserList ();
+	List<User> psychologistUsers = userService.getAllPsychologistUser ();
 	for (int i = 0; i < psychologistUsers.size (); i++) {
 		System.out.println ((i) + " - " + psychologistUsers.get (i).getUsername ());
 	}

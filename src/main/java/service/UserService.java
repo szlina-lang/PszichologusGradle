@@ -7,6 +7,8 @@ import repository.ClientRepository;
 import repository.PsychologistRepository;
 import repository.UserRepository;
 
+import java.util.List;
+
 public class UserService {
 	public UserRepository userRepository = UserRepository.getInstance ();
 	public PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
@@ -27,5 +29,8 @@ public class UserService {
 		
 		userRepository.addPsychologistUser (psychologistUser);
 		return psychologistUser;
+	}
+	public List<User> getAllPsychologistUser (){
+		return userRepository.getPsychologistUserList ();
 	}
 }

@@ -99,10 +99,10 @@ private static void adminMenu (Scanner input, PsychologistService psychologistSe
 				psychologistManagementMenu (input, psychologistService, specializationService);
 				break;
 			case "2":
-				specializationManagementMenu(input, specializationService);
+				specializationManagementMenu (input, specializationService);
 				break;
 			case "3":
-				StatisticsMenu (input, statisticsService, psychologistService,bookingManagerService, timeSlotService, specializationService );
+				StatisticsMenu (input, statisticsService, psychologistService, bookingManagerService, timeSlotService, specializationService);
 				break;
 			case "4":
 				adminMenu = false;
@@ -113,34 +113,167 @@ private static void adminMenu (Scanner input, PsychologistService psychologistSe
 }
 
 private static void psychologistManagementMenu (Scanner input, PsychologistService psychologistService, SpecializationService specializationService) {
-	 boolean pManMenu = true;
-	 while (pManMenu){
-		 System.out.println ("Would you like to: ");
-		 System.out.println ("1 - Add a new psychologist");
-		 System.out.println ("2 - Modify the data of an existing psychologist");
-		 System.out.println ("3 - Set the specialization of a psychologist");
-		 System.out.println ("4 - Inactivate a psychologist");
-		 System.out.println ("5 - Go back");
-		 
-		 String adminP = input.nextLine ();
-		 switch (adminP){
-			 case "1":
-				 psychologistCreationMenu (input,psychologistService,specializationService);
-				 break;
-			 case "2":
-				 break;
-			 case "3":
-				 break;
-			 case "4":
-				 break;
-			 case "5":
-				 pManMenu = false;
-				 break;
-			 default:
-				 System.out.println ("You have to enter a number listed above");
-		 }
-		 
-	 }
+	boolean pManMenu = true;
+	while (pManMenu) {
+		List<Psychologist> psychologists = psychologistService.listAllPsychologist ();
+		List<Specialization> specializations = specializationService.getSpecializations ();
+		List<Specialization> pSpecs;
+		System.out.println ("Would you like to: ");
+		System.out.println ("1 - Add a new psychologist");
+		System.out.println ("2 - Modify the data of an existing psychologist");
+		System.out.println ("3 - Set the specialization of a psychologist");
+		System.out.println ("4 - Inactivate a psychologist");
+		System.out.println ("5 - Go back");
+		
+		String adminP = input.nextLine ();
+		switch (adminP) {
+			case "1":
+				psychologistCreationMenu (input, psychologistService, specializationService);
+				break;
+			case "2":
+				psychologistModificationMenu (input, psychologistService, specializationService);
+				break;
+			case "3":
+				pSpecModMenu (input, psychologistService, specializationService);
+				break;
+			case "4":
+				boolean inactivation = true;
+				while (inactivation) {
+					System.out.println ("Please select which psychologist would you like to inactivate!");
+					int i;
+					for (i = 0; i < psychologists.size (); i++) {
+						System.out.println (i +" "+ psychologists.get (i).getPsycholigistName ());
+					}
+					try {
+						int tobeInactivatedPNum = Integer.parseInt (input.nextLine ());
+						Psychologist toBeInactivatedP = psychologists.get (tobeInactivatedPNum);
+						psychologistService.inactivatePsychologist (toBeInactivatedP);
+						System.out.println (toBeInactivatedP.getPsycholigistName () + "was inactivated!");
+						inactivation = false;
+					}
+					catch (IndexOutOfBoundsException e) {
+						System.out.println ("Please enter one of the indexes!");
+					}
+				}
+				break;
+			case "5":
+				pManMenu = false;
+				break;
+			default:
+				System.out.println ("You have to enter a number listed above");
+		}
+	}
+}
+
+
+private static void psychologistCreationMenu (Scanner input, PsychologistService psychologistService, SpecializationService specializationService) {
+
+}
+
+private static void psychologistModificationMenu (Scanner input, PsychologistService psychologistService, SpecializationService specializationService) {
+	boolean inPMod = true;
+	while (inPMod){
+		List<Psychologist> psychologists = psychologistService.listAllPsychologist ();
+		System.out.println ("Please select which Psychologist's data you would like to modify!");
+		int i;
+		for (i = 0; i < psychologists.size (); i++) {
+			System.out.println (i + " " + psychologists.get (i).getPsycholigistName ());
+		}
+		int specSetPNum = Integer.parseInt (input.nextLine ());
+		Psychologist pszichologusWithSettelendoSpec = psychologists.get (specSetPNum);
+		boolean selectedPMod = true
+		while (selectedPMod){
+			System.out.println ("Would you like to modify: ");
+			System.out.println ("1 - ");
+		}
+		System.out.println ("Press 0 to go back");
+		String backpress = input.nextLine ();
+		if (backpress.equalsIgnoreCase ("0")) {
+			timeSlotInactivatorRuns = false;
+		}
+		else {
+			System.out.println ("You have to press 0 to go back.");
+		}
+		
+	}
+	
+}
+private static void pSpecModMenu (Scanner input, PsychologistService psychologistService, SpecializationService specializationService) {
+	boolean specSetter = true;
+	while (specSetter){
+		List<Psychologist> psychologists = psychologistService.listAllPsychologist ();
+		List<Specialization> activeSpecializations = specializationService.getActiveSpecializations ();
+		System.out.println ("Would you like to:");
+		System.out.println ("1 - Add a specialization");
+		System.out.println ("2 - Remove a specialization");
+		System.out.println ("3 - Go back");
+		
+		int specSetChoice = Integer.parseInt (input.nextLine ());
+		switch (specSetChoice){
+			case 1:
+				try {
+					System.out.println ("Please select for which psychologist would you like to set the specialization!");
+					int i;
+					for (i = 0; i < psychologists.size (); i++) {
+						System.out.println (i + " " + psychologists.get (i).getPsycholigistName ());
+					}
+					int specSetPNum = Integer.parseInt (input.nextLine ());
+					Psychologist pszichologusWithSettelendoSpec = psychologists.get (specSetPNum);
+					System.out.println ("Please select a specialization!");
+					int j;
+					for (j = 0; j < activeSpecializations.size (); j++) {
+						System.out.println (j + " " + activeSpecializations.get (j).getName ());
+					}
+					int settelendoSpecNum = Integer.parseInt (input.nextLine ());
+					Specialization settelendoSpec = activeSpecializations.get (settelendoSpecNum);
+					psychologistService.addPsychologistSpecialization (pszichologusWithSettelendoSpec,settelendoSpec);
+					System.out.println (settelendoSpec.getName () +" was successfully added to "+pszichologusWithSettelendoSpec.getPsycholigistName ()+"'s specialization list!");
+				}
+				catch (IndexOutOfBoundsException e){
+					System.out.println ("Please select a listed number!");
+					continue;
+				}
+				catch (IllegalArgumentException e){
+					System.out.println ("The selected psychologist already have this specialization set!");
+				}
+				break;
+			case 2:
+				try {
+					System.out.println ("Please select for which psychologist would you like to set the specialization!");
+					int i;
+					for (i = 0; i < psychologists.size (); i++) {
+						System.out.println (i + " " + psychologists.get (i).getPsycholigistName ());
+					}
+					int specSetPNum = Integer.parseInt (input.nextLine ());
+					Psychologist pszichologusWithSettelendoSpec = psychologists.get (specSetPNum);
+					System.out.println ("Please select which of their specialization would you like to remove!");
+					List<Specialization> exactPSpecs = pszichologusWithSettelendoSpec.getPsychologistSpecializations ();
+					int j;
+					for (j=0; j<exactPSpecs.size (); j++){
+						System.out.println (j + " "+ exactPSpecs.get (j).getName ());
+					}
+					int toBeRemovedSpecNum = Integer.parseInt (input.nextLine ());
+					Specialization toBeRemovedSpec = exactPSpecs.get (toBeRemovedSpecNum);
+					psychologistService.removePsychologistSpecialization (pszichologusWithSettelendoSpec,toBeRemovedSpec);
+					System.out.println (toBeRemovedSpec.getName ()+ " was successfully removed from "+pszichologusWithSettelendoSpec.getPsycholigistName ()+"'s list of specializations!");
+				}
+				catch (IndexOutOfBoundsException e){
+					System.out.println ("Please select a listed number!");
+					continue;
+				}
+				catch (IllegalArgumentException e){
+					System.out.println (e.getMessage ());
+				}
+				catch (IllegalStateException e){
+					System.out.println (e.getMessage ());
+				}
+				break;
+			case 3:
+				specSetter = false;
+				break;
+		}
+		
+	}
 }
 
 private static void specializationManagementMenu (Scanner input, SpecializationService specializationService) {
@@ -148,7 +281,7 @@ private static void specializationManagementMenu (Scanner input, SpecializationS
 }
 
 private static void StatisticsMenu (Scanner input, StatisticsService statisticsService, PsychologistService psychologistService, BookingManagerService bookingManagerService, TimeSlotService timeSlotService, SpecializationService specializationService) {
-	
+
 }
 
 //endregion

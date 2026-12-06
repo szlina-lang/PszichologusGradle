@@ -10,11 +10,16 @@ import java.util.UUID;
 
 public class PsychologistService {
 	public PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
+	public UserService userService = new UserService ();
 	
 	public Psychologist createPsychologist( String name, String phone, String email, List<Specialization> specializations){
 		String psychologistId = "PSY" + UUID.randomUUID ();
 		Psychologist p = new Psychologist (psychologistId, name, phone, email, (ArrayList<Specialization>) specializations);
 		psychologistRepository.add(p);
+		String initialUsername = String.valueOf (UUID.randomUUID ());
+		userService.createPsychologistUser (p, initialUsername);
+		System.out.println ("New psychologist was successfully created!");
+		System.out.println ("Initial username: " + initialUsername);
 		return p;
 	}
 	
@@ -37,13 +42,24 @@ public class PsychologistService {
 		}
 	}
 	
-	public void setPsychologistSpecialization(Psychologist p, List<Specialization> specializations){
-		if (!p.hasActiveSpecialization ()){
-			throw new IllegalStateException ("A psychologist have to has at least one specialization, you cannot remove all.");
+	public void addPsychologistSpecialization(Psychologist p, Specialization specialization){
+		if (p.getPsychologistSpecializations ().contains (specialization)){
+			throw new IllegalArgumentException ("This psychologist already has this specialization");
 		}
-		p.setPSpecializations ((ArrayList<Specialization>) specializations);
-		
+		p.getPsychologistSpecializations ().add (specialization);
 	}
+	public void removePsychologistSpecialization (Psychologist p, Specialization specialization){
+		if (!p.getPsychologistSpecializations ().contains (specialization)){
+			throw new IllegalArgumentException ("You cannot remove a specialization that the psychologist doesn't even have!");
+		}
+		long psychologistSpecs = p.getPsychologistSpecializations ().stream ().filter (Specialization::isActive).count ();
+		
+		if (psychologistSpecs<=1 && specialization.isActive ()){
+			throw new IllegalStateException ("A psychologist need to have at least one active specialization!");
+		}
+		p.getPsychologistSpecializations ().remove (specialization);
+	}
+	
 	
 	public void inactivatePsychologist(Psychologist p){
 		p.setActive (false);

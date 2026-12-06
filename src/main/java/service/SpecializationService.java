@@ -20,6 +20,10 @@ public class SpecializationService {
 		return specializationRepository.list ();
 	}
 	
+	public List<Specialization> getActiveSpecializations(){
+		return specializationRepository.getActiveSpecializations ();
+	}
+	
 	public void modifySpecName(Specialization specialization, String name){
 		if (name != null){
 			specialization.setName (name);

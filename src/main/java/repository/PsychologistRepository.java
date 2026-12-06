@@ -1,6 +1,7 @@
 package repository;
 
 import models.Psychologist;
+import models.Specialization;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +26,7 @@ public class PsychologistRepository {
 	public List<Psychologist> getActivePsychologists () {
 		return psychologistList.stream ().filter (Psychologist::isActive).toList ();
 	}
+	
 	
 	public List<Psychologist> getAllPsychologist () {
 		return psychologistList;

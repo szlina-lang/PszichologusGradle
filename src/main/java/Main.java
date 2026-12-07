@@ -111,6 +111,7 @@ private static void adminMenu (Scanner input, PsychologistService psychologistSe
 		}
 	}
 }
+
 //region AdminPsychologistManagement
 private static void psychologistManagementMenu (Scanner input, PsychologistService psychologistService, SpecializationService specializationService) {
 	boolean pManMenu = true;
@@ -216,7 +217,7 @@ private static void psychologistCreationMenu (Scanner input, PsychologistService
 			System.out.println ("2 - No");
 			
 			String addMoreSpec = input.nextLine ();
-			if(!addMoreSpec.equalsIgnoreCase ("1")){
+			if (!addMoreSpec.equalsIgnoreCase ("1")) {
 				specAdd = false;
 			}
 		}
@@ -283,8 +284,7 @@ private static void psychologistModificationMenu (Scanner input, PsychologistSer
 						break;
 				}
 			}
-		}
-		catch (IllegalArgumentException | IndexOutOfBoundsException e){
+		} catch (IllegalArgumentException | IndexOutOfBoundsException e) {
 			System.out.println ("Please enter a number listed above!");
 		}
 		System.out.println ("Are you done with your modifications?");
@@ -368,6 +368,7 @@ private static void pSpecModMenu (Scanner input, PsychologistService psychologis
 		
 	}
 }
+
 //enregion
 //region AdminSpecManagment
 private static void specializationManagementMenu (Scanner input, SpecializationService specializationService) {
@@ -497,8 +498,7 @@ private static void specModSite (Scanner input, SpecializationService specializa
 						exactSpecMod = false;
 				}
 			}
-		}
-		catch (NumberFormatException | IndexOutOfBoundsException e){
+		} catch (NumberFormatException | IndexOutOfBoundsException e) {
 			System.out.println ("Please select a number listed above");
 			continue;
 		}
@@ -511,158 +511,158 @@ private static void specModSite (Scanner input, SpecializationService specializa
 		
 	}
 }
+
 //region AdminStatistics
 private static void StatisticsMenu (Scanner input, StatisticsService statisticsService, PsychologistService psychologistService, BookingManagerService bookingManagerService, TimeSlotService timeSlotService, SpecializationService specializationService) {
-   boolean inStatisticsView = true;
-   while (inStatisticsView){
-	   List<Psychologist> psychologists = psychologistService.listAllPsychologist ();
-	   boolean megvanADate;
-	   megvanADate = false;
-	   int startYear = 0;
-	   while (!megvanADate) {
-		   System.out.println ("Please select the time period you would like to get statistics in!");
-		   System.out.println ("Please select the first day of the examined time interval!");
-		   System.out.println ("Please enter the year of this date (number between 2026 and 2030)!");
-		   startYear = Integer.parseInt (input.nextLine ());
-		   if (startYear >= 2026 && startYear <= 2031) {
-			   megvanADate = true;
-		   }
-		   else {
-			   System.out.println ("Please enter a year between the given period!");
-		   }
-	   }
-	   megvanADate = false;
-	   int startMonth = 0;
-	   while (!megvanADate) {
-		   System.out.println ("Please enter the month of this date (number between 1-12)!");
-		   startMonth = Integer.parseInt (input.nextLine ());
-		   if (startMonth >= 1 && startMonth <= 12) {
-			   megvanADate = true;
-		   }
-		   else {
-			   System.out.println ("Please enter a month between 1-12!");
-		   }
-	   }
-	   megvanADate = false;
-	   int startDay = 0;
-	   while (!megvanADate) {
-		   System.out.println ("Please enter the day of this date (number between 1-31)");
-		   startDay = Integer.parseInt (input.nextLine ());
-		   if (startDay >= 1 && startDay <= 31) {
-			   megvanADate = true;
-		   }
-		   else {
-			   System.out.println ("Please enter a day between 1-28");
-		   }
-	   }
-	   LocalDate startDate;
-	   try {
-		   startDate = LocalDate.of (startYear, startMonth, startDay);
-	   } catch (DateTimeException e) {
-		   System.out.println ("The entered date doesn't exist (e.g feb 31), please check it and enter the date again!");
-		   return;
-	   }
-	   
-	   //endregion
-	   //region endDate selecter
-	   System.out.println ("Please select the last day of the examined time interval!");
-	   boolean megvanAzEndDate;
-	   megvanAzEndDate = false;
-	   int endYear = 0;
-	   while (!megvanAzEndDate) {
-		   System.out.println ("Please enter the year of this date (number between 2026 and 2030)");
-		   endYear = Integer.parseInt (input.nextLine ());
-		   if (endYear >= 2026 && endYear <= 2031) {
-			   megvanAzEndDate = true;
-		   }
-		   else {
-			   System.out.println ("Please enter a year between the given period");
-		   }
-	   }
-	   megvanAzEndDate = false;
-	   int endMonth = 0;
-	   while (!megvanAzEndDate) {
-		   System.out.println ("Please enter the month of this date (number between 1-12)");
-		   endMonth = Integer.parseInt (input.nextLine ());
-		   if (endMonth >= 1 && endMonth <= 12) {
-			   megvanAzEndDate = true;
-		   }
-		   else {
-			   System.out.println ("Please enter a month between 1-12");
-		   }
-	   }
-	   megvanAzEndDate = false;
-	   int endDay = 0;
-	   while (!megvanAzEndDate) {
-		   System.out.println ("Please enter the day of this date (number between 1-31)");
-		   endDay = Integer.parseInt (input.nextLine ());
-		   if (endDay >= 1 && endDay <= 31) {
-			   megvanAzEndDate = true;
-		   }
-		   else {
-			   System.out.println ("Please enter a day between 1-28");
-		   }
-	   }
-	   LocalDate endDate;
-	   try {
-		   endDate = LocalDate.of (endYear, endMonth, endDay);
-	   } catch (DateTimeException e) {
-		   System.out.println ("The entered date doesn't exist (e.g feb 31), please check it and enter the date again!");
-		   return;
-	   }
-	   
-	   System.out.println ("What kind of statistics would you like to see?");
-	   System.out.println ("1 - Kihasznaltsag per a chosen psychologist");
-	   System.out.println ("2 - Get the most searched specialization");
-	   System.out.println ("3 - Go back");
-	   
-	   String statGet = input.nextLine ();
-	   switch (statGet){
-		   case "1":
-			   System.out.println ("Please select which Psychologist's data you would like to modify!");
-			   int i;
-			   for (i = 0; i < psychologists.size (); i++) {
-				   System.out.println (i + " " + psychologists.get (i).getPsycholigistName ());
-			   }
-			   try {
-				   int specSetPNum = Integer.parseInt (input.nextLine ());
-				   Psychologist toBeQueriedP = psychologists.get (specSetPNum);
-				   double kihasznIndex = statisticsService.getKihasznaltsagPerPsychologist (toBeQueriedP,startDate, endDate);
-				   System.out.println ("The kihasznaltsagi index for " +toBeQueriedP.getPsycholigistName ()+" for the selected period is: "+kihasznIndex+ "%.");
-			   }
-			   catch (IndexOutOfBoundsException e){
-				   System.out.println ("Please enter a number listed above!");
-			   }
-			   catch (IllegalStateException e){
-				   System.out.println (e.getMessage ());
-			   }
-			   break;
-		   case "2":
-			   try {
-				   List<Specialization> specializations = statisticsService.getLegkeresettebbSpecialization (startDate, endDate);
-				   for (Specialization spec : specializations) {
-					   System.out.println (spec.getName () + " " + statisticsService.getSpecializationCount (spec, startDate, endDate));
-				   }
-			   }catch (NullPointerException | NoSuchElementException e){
-				   System.out.println ("There is no booking for any specialization in the given time interval!");
-			   }
-			   break;
-		   case "3":
-			   inStatisticsView = false;
-			   break;
-		   default:
-			   System.out.println ("You have to select a number from 1-3!");
-	   }
-	   System.out.println ("Press 0 to go back");
-	   String backpress = input.nextLine ();
-	   if (backpress.equalsIgnoreCase ("0")) {
-		   inStatisticsView = false;
-	   }
-	   else {
-		   System.out.println ("You have to press 0 to go back.");
-	   }
-   }
+	boolean inStatisticsView = true;
+	while (inStatisticsView) {
+		List<Psychologist> psychologists = psychologistService.listAllPsychologist ();
+		boolean megvanADate;
+		megvanADate = false;
+		int startYear = 0;
+		while (!megvanADate) {
+			System.out.println ("Please select the time period you would like to get statistics in!");
+			System.out.println ("Please select the first day of the examined time interval!");
+			System.out.println ("Please enter the year of this date (number between 2026 and 2030)!");
+			startYear = Integer.parseInt (input.nextLine ());
+			if (startYear >= 2026 && startYear <= 2031) {
+				megvanADate = true;
+			}
+			else {
+				System.out.println ("Please enter a year between the given period!");
+			}
+		}
+		megvanADate = false;
+		int startMonth = 0;
+		while (!megvanADate) {
+			System.out.println ("Please enter the month of this date (number between 1-12)!");
+			startMonth = Integer.parseInt (input.nextLine ());
+			if (startMonth >= 1 && startMonth <= 12) {
+				megvanADate = true;
+			}
+			else {
+				System.out.println ("Please enter a month between 1-12!");
+			}
+		}
+		megvanADate = false;
+		int startDay = 0;
+		while (!megvanADate) {
+			System.out.println ("Please enter the day of this date (number between 1-31)");
+			startDay = Integer.parseInt (input.nextLine ());
+			if (startDay >= 1 && startDay <= 31) {
+				megvanADate = true;
+			}
+			else {
+				System.out.println ("Please enter a day between 1-28");
+			}
+		}
+		LocalDate startDate;
+		try {
+			startDate = LocalDate.of (startYear, startMonth, startDay);
+		} catch (DateTimeException e) {
+			System.out.println ("The entered date doesn't exist (e.g feb 31), please check it and enter the date again!");
+			return;
+		}
+		
+		//endregion
+		//region endDate selecter
+		System.out.println ("Please select the last day of the examined time interval!");
+		boolean megvanAzEndDate;
+		megvanAzEndDate = false;
+		int endYear = 0;
+		while (!megvanAzEndDate) {
+			System.out.println ("Please enter the year of this date (number between 2026 and 2030)");
+			endYear = Integer.parseInt (input.nextLine ());
+			if (endYear >= 2026 && endYear <= 2031) {
+				megvanAzEndDate = true;
+			}
+			else {
+				System.out.println ("Please enter a year between the given period");
+			}
+		}
+		megvanAzEndDate = false;
+		int endMonth = 0;
+		while (!megvanAzEndDate) {
+			System.out.println ("Please enter the month of this date (number between 1-12)");
+			endMonth = Integer.parseInt (input.nextLine ());
+			if (endMonth >= 1 && endMonth <= 12) {
+				megvanAzEndDate = true;
+			}
+			else {
+				System.out.println ("Please enter a month between 1-12");
+			}
+		}
+		megvanAzEndDate = false;
+		int endDay = 0;
+		while (!megvanAzEndDate) {
+			System.out.println ("Please enter the day of this date (number between 1-31)");
+			endDay = Integer.parseInt (input.nextLine ());
+			if (endDay >= 1 && endDay <= 31) {
+				megvanAzEndDate = true;
+			}
+			else {
+				System.out.println ("Please enter a day between 1-28");
+			}
+		}
+		LocalDate endDate;
+		try {
+			endDate = LocalDate.of (endYear, endMonth, endDay);
+		} catch (DateTimeException e) {
+			System.out.println ("The entered date doesn't exist (e.g feb 31), please check it and enter the date again!");
+			return;
+		}
+		
+		System.out.println ("What kind of statistics would you like to see?");
+		System.out.println ("1 - Kihasznaltsag per a chosen psychologist");
+		System.out.println ("2 - Get the most searched specialization");
+		System.out.println ("3 - Go back");
+		
+		String statGet = input.nextLine ();
+		switch (statGet) {
+			case "1":
+				System.out.println ("Please select which Psychologist's data you would like to modify!");
+				int i;
+				for (i = 0; i < psychologists.size (); i++) {
+					System.out.println (i + " " + psychologists.get (i).getPsycholigistName ());
+				}
+				try {
+					int specSetPNum = Integer.parseInt (input.nextLine ());
+					Psychologist toBeQueriedP = psychologists.get (specSetPNum);
+					double kihasznIndex = statisticsService.getKihasznaltsagPerPsychologist (toBeQueriedP, startDate, endDate);
+					System.out.println ("The kihasznaltsagi index for " + toBeQueriedP.getPsycholigistName () + " for the selected period is: " + kihasznIndex + "%.");
+				} catch (IndexOutOfBoundsException e) {
+					System.out.println ("Please enter a number listed above!");
+				} catch (IllegalStateException e) {
+					System.out.println (e.getMessage ());
+				}
+				break;
+			case "2":
+				try {
+					List<Specialization> specializations = statisticsService.getLegkeresettebbSpecialization (startDate, endDate);
+					for (Specialization spec : specializations) {
+						System.out.println (spec.getName () + " " + statisticsService.getSpecializationCount (spec, startDate, endDate));
+					}
+				} catch (NullPointerException | NoSuchElementException e) {
+					System.out.println ("There is no booking for any specialization in the given time interval!");
+				}
+				break;
+			case "3":
+				inStatisticsView = false;
+				break;
+			default:
+				System.out.println ("You have to select a number from 1-3!");
+		}
+		System.out.println ("Press 0 to go back");
+		String backpress = input.nextLine ();
+		if (backpress.equalsIgnoreCase ("0")) {
+			inStatisticsView = false;
+		}
+		else {
+			System.out.println ("You have to press 0 to go back.");
+		}
+	}
 }
+
 //endregion
 //endregion
 //region Psychologist
@@ -684,9 +684,9 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 		System.out.println ("Please enter a number listed above!");
 		return;
 	}
-	User user = psychologistUsers.get(usernameNum);
-	String username = user.getUsername();
-	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername(username);
+	User user = psychologistUsers.get (usernameNum);
+	String username = user.getUsername ();
+	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername (username);
 	
 	System.out.println ("Hello, " + bejelentkezettPsychologist.getPsycholigistName () + "!");
 	boolean inPsychologistMenu = true;
@@ -695,7 +695,8 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 		System.out.println ("1 - Create a new time slot");
 		System.out.println ("2 - View my appointments and time slots");
 		System.out.println ("3 - Inactivate a time slot");
-		System.out.println ("4 - Logout");
+		System.out.println ("4 - Close appointment");
+		System.out.println ("5 - Logout");
 		
 		String psychologistTevekenyseg = input.nextLine ();
 		switch (psychologistTevekenyseg) {
@@ -709,6 +710,44 @@ private static void psychologistMenu (Scanner input, PsychologistService psychol
 				TimeSlotInactivatorSite (input, bejelentkezettPsychologist, timeSlotService);
 				break;
 			case "4":
+				try {
+					List<Booking> endedBookingsOfAPsychologist = bookingManagerService.getEndedBookings (bejelentkezettPsychologist);
+					System.out.println ("Which consultation would you like to close?");
+					int i;
+					for (i = 0; i < endedBookingsOfAPsychologist.size (); i++) {
+						if (!endedBookingsOfAPsychologist.get (i).getStatus ().equals (BookingStatus.completed) && !endedBookingsOfAPsychologist.get (i).getStatus ().equals (BookingStatus.no_show)) {
+							System.out.println (i + " " + endedBookingsOfAPsychologist.get (i).getBookingId () + " | " + endedBookingsOfAPsychologist.get (i).getTimeSlot ().getSpecialization ()
+									+ " | " + endedBookingsOfAPsychologist.get (i).getTimeSlot ().getStartTime () + " - " + endedBookingsOfAPsychologist.get (i).getTimeSlot ().getSessionEndTime ());
+							System.out.println ("Status: " + endedBookingsOfAPsychologist.get (i).getStatus ());
+						}
+					}
+					int toBeClosedBookingNum = Integer.parseInt (input.nextLine ());
+					Booking toBeClosedBooking = endedBookingsOfAPsychologist.get (toBeClosedBookingNum);
+					System.out.println ("Would you like to set its status to:");
+					System.out.println ("1 - Completed");
+					System.out.println ("2 - No_Show");
+					
+					int closedBookingStatus = Integer.parseInt (input.nextLine ());
+					if (closedBookingStatus == 1){
+						bookingManagerService.completeConsultation (toBeClosedBooking);
+						System.out.println ("Booking status is set to completed!");
+					}
+					else if (closedBookingStatus == 2) {
+						bookingManagerService.noShowConsultation (toBeClosedBooking);
+						System.out.println ("Booking status is set to no_show!");
+					}
+					else {
+						throw new IllegalArgumentException ("Please select either 1 or 2!");
+					}
+					
+				} catch (IndexOutOfBoundsException e) {
+					System.out.println ("Please enter a number listed above");
+				}
+				catch (IllegalArgumentException e){
+					System.out.println (e.getMessage ());
+				}
+				break;
+			case "5":
 				inPsychologistMenu = false;
 				break;
 			default:

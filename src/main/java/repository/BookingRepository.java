@@ -3,6 +3,7 @@ package repository;
 import models.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -56,6 +57,11 @@ public class BookingRepository {
 	public List<Booking> searchBookingByPsychologist(Psychologist p){
 		return bookingList.stream ().filter
 				(booking -> booking.getTimeSlot ().getPsychologist ().equals (p)).toList ();
+	}
+	
+	public List<Booking> getEndedBookingsByPsychologist (Psychologist psychologist){
+		LocalDateTime now = LocalDateTime.now ();
+		return searchBookingByPsychologist (psychologist).stream ().filter (booking ->booking.getTimeSlot ().getSessionEndTime ().isBefore (now) ).toList ();
 	}
 	
 	

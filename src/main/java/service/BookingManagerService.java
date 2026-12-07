@@ -21,7 +21,7 @@ public class BookingManagerService {
 	
 	public void lemond (Booking b) {
 		LocalDateTime now = LocalDateTime.now ();
-		if (b.getStatus ()!= BookingStatus.confirmed){
+		if (b.getStatus () != BookingStatus.confirmed) {
 			throw new IllegalStateException ("Your booking is currently not in a confirmed status, therefore you cannot cancel it!");
 		}
 		if (!timeSlotService.isCancellable (b.getTimeSlot (), now)) {
@@ -36,16 +36,15 @@ public class BookingManagerService {
 		offerTimeSlotOfCancelledBookingToWaitingList (b.getTimeSlot ());
 	}
 	
-	public void offerTimeSlotOfCancelledBookingToWaitingList (TimeSlot timeSlot){
+	public void offerTimeSlotOfCancelledBookingToWaitingList (TimeSlot timeSlot) {
 		List<WaitingListItem> possibleWaitingListItems = waitingListService.getSortedMatchingWLItems (timeSlot);
 		
-		for(WaitingListItem waitingListItem: possibleWaitingListItems){
+		for (WaitingListItem waitingListItem : possibleWaitingListItems) {
 			try {
 				foglal (waitingListItem.getClient (), timeSlot);
 				waitingListItem.setStatus (WaitingListActivity.inactive);
 				return;
-			}
-			catch (IllegalStateException e){
+			} catch (IllegalStateException e) {
 				System.out.println (waitingListItem.getWaitId () + " could not be booked.");
 			}
 		}
@@ -56,16 +55,16 @@ public class BookingManagerService {
 		if (timeSlot.isBooked ()) {
 			throw new IllegalStateException ("This time slot had been already booked");
 		}
-		else if (!timeSlot.isActive()) {
+		else if (!timeSlot.isActive ()) {
 			throw new IllegalStateException ("This time slot is inactive so it cannot be booked");
 		}
-		else if (!timeSlot.isBookable ()){
+		else if (!timeSlot.isBookable ()) {
 			throw new IllegalStateException ("The selected time slot has already started");
 		}
-		else if (!(psyRepository.getPsychologistById (timeSlot.getPsychologist ().getPsychologistId ())).isActive ()){
+		else if (!(psyRepository.getPsychologistById (timeSlot.getPsychologist ().getPsychologistId ())).isActive ()) {
 			throw new IllegalStateException ("Currently you cannot book an appointment to the selected psychologist");
 		}
-		else if (!timeSlot.getSpecialization ().isActive ()){
+		else if (!timeSlot.getSpecialization ().isActive ()) {
 			throw new IllegalStateException ("Currently you cannot book an appointment for the selected specialization field");
 		}
 		
@@ -83,15 +82,23 @@ public class BookingManagerService {
 			 */
 	}
 	
-	public void closeConsultation (Booking b) {
+	public List<Booking> getEndedBookings (Psychologist psychologist) {
+		return bookingRepository.getEndedBookingsByPsychologist (psychologist);
+	}
+	
+	public void completeConsultation (Booking b) {
 		b.setStatus (BookingStatus.completed);
 	}
 	
-	public List<Booking> getAllActiveBookingByPsychologist(Psychologist psychologist){
+	public void noShowConsultation (Booking b) {
+		b.setStatus (BookingStatus.no_show);
+	}
+	
+	public List<Booking> getAllActiveBookingByPsychologist (Psychologist psychologist) {
 		return bookingRepository.searchActiveBookingByPsychologist (psychologist);
 	}
 	
-	public List<Booking> getAllBookingByClient(Client client){
+	public List<Booking> getAllBookingByClient (Client client) {
 		return bookingRepository.searchBookingsByClient (client);
 	}
 	

@@ -368,7 +368,7 @@ private static void pSpecModMenu (Scanner input, PsychologistService psychologis
 		
 	}
 }
-//enregiom
+//enregion
 //region AdminSpecManagment
 private static void specializationManagementMenu (Scanner input, SpecializationService specializationService) {
 	boolean specMenu = true;
@@ -638,13 +638,28 @@ private static void StatisticsMenu (Scanner input, StatisticsService statisticsS
 			   }
 			   break;
 		   case "2":
-			   
+			   try {
+				   List<Specialization> specializations = statisticsService.getLegkeresettebbSpecialization (startDate, endDate);
+				   for (Specialization spec : specializations) {
+					   System.out.println (spec.getName () + " " + statisticsService.getSpecializationCount (spec, startDate, endDate));
+				   }
+			   }catch (NullPointerException | NoSuchElementException e){
+				   System.out.println ("There is no booking for any specialization in the given time interval!");
+			   }
 			   break;
 		   case "3":
 			   inStatisticsView = false;
 			   break;
 		   default:
 			   System.out.println ("You have to select a number from 1-3!");
+	   }
+	   System.out.println ("Press 0 to go back");
+	   String backpress = input.nextLine ();
+	   if (backpress.equalsIgnoreCase ("0")) {
+		   inStatisticsView = false;
+	   }
+	   else {
+		   System.out.println ("You have to press 0 to go back.");
 	   }
    }
 }
@@ -955,19 +970,21 @@ private static void timeSlotViewer (Scanner input, TimeSlotService timeSlotServi
 					System.out.println ("This time slot was booked: " + booking.getBookingId () + " | Is: " + booking.getStatus ()
 							+ " | By: " + booking.getClient ().getName () + " | At: " + booking.getBookedAt ());
 					booked = true;
+					break;
 				}
+				
 			}
 			if (!booked) {
 				System.out.println ("This time slot is not booked yet");
 			}
-			System.out.println ("Press 0 to go back");
-			String backpress = input.nextLine ();
-			if (backpress.equalsIgnoreCase ("0")) {
-				timeSlotViewerUsed = false;
-			}
-			else {
-				System.out.println ("You have to press 0 to go back.");
-			}
+		}
+		System.out.println ("Press 0 to go back");
+		String backpress = input.nextLine ();
+		if (backpress.equalsIgnoreCase ("0")) {
+			timeSlotViewerUsed = false;
+		}
+		else {
+			System.out.println ("You have to press 0 to go back.");
 		}
 	}
 }

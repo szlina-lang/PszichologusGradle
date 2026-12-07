@@ -18,6 +18,7 @@ public class UserService {
 		String clientId = client.getClientId ();
 		
 		User clientUser = new User (username, clientId);
+		
 		userRepository.addClientUser (clientUser);
 		return clientUser;
 	}
@@ -26,7 +27,7 @@ public class UserService {
 		String psychologistId = psychologist.getPsychologistId ();
 		
 		User psychologistUser = new User (username, psychologistId);
-		
+		psychologist.setUser (psychologistUser);
 		userRepository.addPsychologistUser (psychologistUser);
 		return psychologistUser;
 	}

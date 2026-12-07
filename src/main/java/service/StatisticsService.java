@@ -6,6 +6,7 @@ import repository.SpecializationRepository;
 import repository.TimeSlotRepository;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 
 
@@ -35,13 +36,16 @@ public class StatisticsService {
 		return (double) sumBookingOfAPsychologist(p,start,end) / sumTimeSlot * 100;
 	}
 	
-	public long getLegkeresettebbSpecialization(LocalDate start, LocalDate end){
+	public long getSpecializationCount(Specialization spec, LocalDate start, LocalDate end){
 		List<Booking> bookingsByPeriod = bookingRepository.searchBookingsByPeriod (start, end);
-		List<Specialization> specializations = specializationRepository.list ();
-		return bookingsByPeriod.size ();
-
-		
+		return bookingsByPeriod.stream ().filter (booking -> booking.getTimeSlot ().getSpecialization ().equals (spec)).count ();
 	}
+	
+	public List<Specialization> getLegkeresettebbSpecialization (LocalDate start, LocalDate end){
+		List<Specialization> specializations = specializationRepository.list ();
+		return specializations.stream ().sorted (Comparator.comparingLong ( (Specialization specialization) -> getSpecializationCount (specialization, start, end))).toList ();
+	}
+	
 	
 	
 	

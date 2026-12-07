@@ -31,9 +31,6 @@ public class WaitingListService {
 		return sortWLItemsByCreation (waitingListRepository.searchWLByMatchingTimeSlots (timeSlot));
 	}
 	
-	public boolean eligableToWaitingList (WaitingListItem wl) {
-		return true;
-	}
 	
 	public List<WaitingListItem> getWaitingListJelentkezesByClient (Client client) {
 		return waitingListRepository.searchWLByClient (client);

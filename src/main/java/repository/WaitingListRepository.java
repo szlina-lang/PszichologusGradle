@@ -43,7 +43,7 @@ public class WaitingListRepository {
 	
 	public boolean vanMarActiveWL (Client c, Psychologist p) {
 		return getActiveWaitingList ().stream ().anyMatch
-				(wl -> wl.getClient ().equals (c) && wl.getPsychologist ().equals (p));
+				(wl -> wl.getClient ().equals (c) && p.equals (wl.getPsychologist ()));
 	}
 	
 	public List<WaitingListItem> searchWLByMatchingTimeSlots (TimeSlot timeSlot) {

@@ -77,9 +77,6 @@ public class BookingManagerService {
 		System.out.println ("The chosen time slot has been booked.");
 		
 		return newBooking;
-			/*itt az a spec, hogy a  kliens, az idősáv, a foglalás időpontja és a státusz adatait kell
-				returnolnie, ez így teljesül?
-			 */
 	}
 	
 	public List<Booking> getEndedBookings (Psychologist psychologist) {

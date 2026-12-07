@@ -52,6 +52,8 @@ class TimeSlotServiceTest {
 		
 		startDateTwo = LocalDateTime.of (2026,11,21,15,12);
 		tsTwo = new TimeSlot ("SLOTPASSED",psychologist,specialization,startDateTwo,80,ConsultationType.online,20000);
+		tsTwo.setActive (true);
+		tsTwo.setBooked (false);
 		assertFalse (tsTwo.isBookable ());
 	}
 	

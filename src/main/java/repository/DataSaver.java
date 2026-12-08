@@ -26,7 +26,6 @@ public class DataSaver {
 		} catch (IOException e) {
 			throw new IllegalStateException ("Data loading was unsuccessful!", e);
 		}
-		
 	}
 	
 	

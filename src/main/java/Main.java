@@ -8,11 +8,6 @@ import service.*;
 
 import java.time.LocalDateTime;
 
-/*static void deserialize(){
-	Gson gson = new Gson ();
-	String content = "{}";
-	gson.fromJson (content);
-}*/
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
@@ -1050,7 +1045,7 @@ private static void TimeSlotInactivatorSite (Scanner input, Psychologist bejelen
 		
 		timeSlots.get (toBeInactivated).setActive (false);
 		
-		if (timeSlots.get (toBeInactivated).isActive () == false) {
+		if (!timeSlots.get (toBeInactivated).isActive ()) {
 			System.out.println ("The selected time slot was successfully inactivated!");
 		}
 		else {
@@ -1078,11 +1073,11 @@ private static void clientMenu (Scanner input, BookingManagerService bookingMana
 	for (int i = 0; i < clientUsers.size (); i++) {
 		System.out.println ((i) + " - " + clientUsers.get (i).getUsername ());
 	}
-	int username;
-	User user;
+	
+	int usernameNum;
+	
 	try {
-		username = Integer.parseInt (input.nextLine ());
-		user = clientUsers.get (username);
+		usernameNum = Integer.parseInt (input.nextLine ());
 	} catch (NumberFormatException e) {
 		System.out.println ("Please enter a number listed above");
 		return;
@@ -1090,9 +1085,24 @@ private static void clientMenu (Scanner input, BookingManagerService bookingMana
 		System.out.println ("Please enter a number listed above!");
 		return;
 	}
+	User user = psychologistUsers.get (usernameNum);
+	String username = user.getUsername ();
+	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername (username);
 	
-	String id = user.getUserId ();
-	Client bejelentkezettClient = us.clientRepository.getClientById (id);
+	int usernameNum;
+	try {
+		username = Integer.parseInt (input.nextLine ());
+		
+	} catch (NumberFormatException e) {
+		System.out.println ("Please enter a number listed above");
+		return;
+	} catch (IndexOutOfBoundsException e) {
+		System.out.println ("Please enter a number listed above!");
+		return;
+	}
+	User clientUser = clientUsers.get (usernameNum);
+	String username = clientUser.getUsername ();
+	Client bejelentkezettClient = cl
 	System.out.println ("Hello, " + bejelentkezettClient.getName () + "!");
 	//endregion
 	boolean inClientMenu = true;

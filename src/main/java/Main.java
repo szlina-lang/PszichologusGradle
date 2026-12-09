@@ -1074,25 +1074,12 @@ private static void clientMenu (Scanner input, BookingManagerService bookingMana
 		System.out.println ((i) + " - " + clientUsers.get (i).getUsername ());
 	}
 	
-	int usernameNum;
 	
-	try {
-		usernameNum = Integer.parseInt (input.nextLine ());
-	} catch (NumberFormatException e) {
-		System.out.println ("Please enter a number listed above");
-		return;
-	} catch (IndexOutOfBoundsException e) {
-		System.out.println ("Please enter a number listed above!");
-		return;
-	}
-	User user = psychologistUsers.get (usernameNum);
-	String username = user.getUsername ();
-	Psychologist bejelentkezettPsychologist = psychologistService.searchPsychologistByUsername (username);
-	
-	int usernameNum;
+	int username;
+	User user;
 	try {
 		username = Integer.parseInt (input.nextLine ());
-		
+		user = clientUsers.get (username);
 	} catch (NumberFormatException e) {
 		System.out.println ("Please enter a number listed above");
 		return;
@@ -1100,9 +1087,9 @@ private static void clientMenu (Scanner input, BookingManagerService bookingMana
 		System.out.println ("Please enter a number listed above!");
 		return;
 	}
-	User clientUser = clientUsers.get (usernameNum);
-	String username = clientUser.getUsername ();
-	Client bejelentkezettClient = cl
+	
+	String id = user.getUserId ();
+	Client bejelentkezettClient = us.clientRepository.getClientById (id);
 	System.out.println ("Hello, " + bejelentkezettClient.getName () + "!");
 	//endregion
 	boolean inClientMenu = true;

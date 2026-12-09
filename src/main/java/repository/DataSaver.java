@@ -44,27 +44,27 @@ public class DataSaver {
 		
 		//region repo
 		SpecializationRepository specializationRepository = SpecializationRepository.getInstance ();
-		for (Specialization specialization: specializations){
+		for (Specialization specialization : specializations) {
 			specializationRepository.add (specialization);
 		}
 		PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
-		for (Psychologist psychologist : psychologists){
+		for (Psychologist psychologist : psychologists) {
 			psychologistRepository.add (psychologist);
 		}
 		ClientRepository clientRepository = ClientRepository.getInstance ();
-		for (Client client : clients){
+		for (Client client : clients) {
 			clientRepository.add (client);
 		}
 		TimeSlotRepository timeSlotRepository = TimeSlotRepository.getInstance ();
-		for (TimeSlot timeSlot : timeSlots){
+		for (TimeSlot timeSlot : timeSlots) {
 			timeSlotRepository.add (timeSlot);
 		}
 		BookingRepository bookingRepository = BookingRepository.getInstance ();
-		for (Booking booking : bookings){
+		for (Booking booking : bookings) {
 			bookingRepository.add (booking);
 		}
 		WaitingListRepository waitingListRepository = WaitingListRepository.getInstance ();
-		for (WaitingListItem waitingListItem : waitingListItems){
+		for (WaitingListItem waitingListItem : waitingListItems) {
 			waitingListRepository.add (waitingListItem);
 		}
 		//endregion
@@ -87,12 +87,9 @@ public class DataSaver {
 	}
 	
 	private Specialization searchSpecialization (String specId, List<Specialization> specializations) {
-		try {
-			return specializations.stream ()
-					.filter (specialization -> specialization.getSpecId ().equalsIgnoreCase (specId)).findFirst ().get ();
-		} catch (NoSuchElementException e) {
-			throw new IllegalArgumentException (specId + " Specialization was not found.", e);
-		}
+		return specializations.stream ()
+				.filter (specialization -> specialization.getSpecId ().equalsIgnoreCase (specId)).findFirst ().get ();
+		
 	}
 	
 	private List<Psychologist> loadPsychologists (RootObject data, List<Specialization> specializations) {
@@ -129,13 +126,11 @@ public class DataSaver {
 	}
 	
 	private Psychologist searchPsychologist (String pId, List<Psychologist> psychologists) {
-		try {
-			return psychologists.stream ()
-					.filter (p -> p.getPsychologistId ().equalsIgnoreCase (pId)).findFirst ().get ();
-		} catch (NoSuchElementException e) {
-			throw new IllegalArgumentException (pId + " Psychologist was not found.", e);
-		}
+		return psychologists.stream ()
+				.filter (p -> p.getPsychologistId ().equalsIgnoreCase (pId)).findFirst ().get ();
+		
 	}
+	
 	
 	private List<TimeSlot> loadTimeSlots (RootObject data, List<Psychologist> psychologists, List<Specialization> specList) {
 		List<TimeSlot> timeSlots = new ArrayList<> ();
@@ -145,14 +140,14 @@ public class DataSaver {
 			Specialization spec = searchSpecialization (timeSlot.getSpecializationId (), specList);
 			Psychologist p = searchPsychologist (timeSlot.getPsychologistId (), psychologists);
 			
-			if (!p.getPsychologistSpecializations().contains(spec)) {
-				throw new IllegalArgumentException(
+			if (!p.getPsychologistSpecializations ().contains (spec)) {
+				throw new IllegalArgumentException (
 						"Specialization does not belong to the psychologist!"
 				);
 			}
 			
 			LocalDateTime start = LocalDateTime.parse (timeSlot.getStartTime ());
-			int duration = Math.toIntExact (timeSlot.getDurationMinutes ());
+			int duration = timeSlot.getDurationMinutes ();
 			ConsultationType type = ConsultationType.valueOf (timeSlot.getType ());
 			
 			TimeSlot newTimeSlot = new TimeSlot (timeSlot.getSlotId (), p, spec, start, duration, type, (int) timeSlot.getPrice ());
@@ -162,29 +157,27 @@ public class DataSaver {
 	}
 	
 	private TimeSlot searchTimeSlot (String slotId, List<TimeSlot> timeSlots) {
-		try {
-			return timeSlots.stream ().filter (timeSlot -> timeSlot.getSlotId ().equalsIgnoreCase (slotId)).findFirst ().get ();
-		} catch (NoSuchElementException e) {
-			throw new IllegalArgumentException (slotId + " Time slot was not found.", e);
-		}
+		return timeSlots.stream ()
+				.filter (timeSlot -> timeSlot.getSlotId ().equalsIgnoreCase (slotId)).findFirst ().get ();
+		
 	}
 	
 	private Client searchClient (String cId, List<Client> clients) {
-		try {
-			return clients.stream ().filter (client -> client.getClientId ().equalsIgnoreCase (cId)).findFirst ().get ();
-		} catch (NoSuchElementException e) {
-			throw new IllegalArgumentException (cId + " Client was not found.", e);
-		}
+		
+		return clients.stream ()
+				.filter (client -> client.getClientId ().equalsIgnoreCase (cId)).findFirst ().get ();
+		
 	}
 	
 	private List<Booking> loadBookings (RootObject data, List<TimeSlot> timeSlots, List<Client> clients) {
 		List<Booking> bookings = new ArrayList<> ();
 		
 		for (RootObject.Booking booking : data.getBookings ()) {
+			
 			TimeSlot timeSlot = searchTimeSlot (booking.getSlotId (), timeSlots);
 			Client client = searchClient (booking.getClientId (), clients);
 			LocalDateTime bookedAt = LocalDateTime.parse (booking.getBookedAt ());
-			int bookedPrice = Math.toIntExact (booking.getBookedPrice ());
+			int bookedPrice = booking.getBookedPrice ();
 			BookingStatus type = BookingStatus.valueOf (booking.getStatus ());
 			LocalDateTime cancelledAt = null;
 			if (booking.getCancelledAt () != null) {
@@ -205,14 +198,20 @@ public class DataSaver {
 			
 			String id = waitingListItem.getWaitId ();
 			Client client = searchClient (waitingListItem.getClientId (), clients);
-			Specialization spec = null;
+			Specialization specialization;
 			if (waitingListItem.getSpecializationId () != null) {
-				searchSpecialization (waitingListItem.getSpecializationId (), specializations);
+				specialization = searchSpecialization (waitingListItem.getSpecializationId (), specializations);
+			}
+			else {
+				specialization = null;
 			}
 			
-			Psychologist p = null;
-			if (waitingListItem.getPsychologistId ()!=null){
-				p = searchPsychologist (waitingListItem.getPsychologistId (), psychologists);
+			Psychologist psychologist;
+			if (waitingListItem.getPsychologistId () != null) {
+				psychologist = searchPsychologist (waitingListItem.getPsychologistId (), psychologists);
+			}
+			else{
+				psychologist = null;
 			}
 			
 			LocalDate start = LocalDate.parse (waitingListItem.getPreferredStartDate ());
@@ -220,14 +219,14 @@ public class DataSaver {
 			LocalDateTime created = LocalDateTime.parse (waitingListItem.getCreatedAt ());
 			WaitingListActivity status = WaitingListActivity.valueOf (waitingListItem.getStatus ());
 			
-			WaitingListItem newWaitingListItem = new WaitingListItem (id, client, p, spec, start, end, created, status);
+			WaitingListItem newWaitingListItem = new WaitingListItem (id, client, psychologist, specialization, start, end, created, status);
 			
-			if (p == null && spec == null) {
-				throw new IllegalArgumentException("Invalid waiting list entry!");
+			if (psychologist == null && specialization == null) {
+				throw new IllegalArgumentException ("Invalid waiting list entry!");
 			}
 			
-			if (start.isAfter(end)) {
-				throw new IllegalArgumentException("Invalid date interval!");
+			if (start.isAfter (end)) {
+				throw new IllegalArgumentException ("Invalid date interval!");
 			}
 			waitingListItems.add (newWaitingListItem);
 		}

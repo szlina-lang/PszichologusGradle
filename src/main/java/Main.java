@@ -816,7 +816,7 @@ private static void newTimeSlotCreationSite (Scanner input, Psychologist bejelen
 			megvanADate = true;
 		}
 		else {
-			System.out.println ("Please enter a day between 1-28");
+			System.out.println ("Please enter a day between 1-31");
 		}
 	}
 	

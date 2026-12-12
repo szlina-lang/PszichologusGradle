@@ -18,6 +18,7 @@ public class PsychologistService {
 		psychologistRepository.add(p);
 		String initialUsername = String.valueOf (UUID.randomUUID ());
 		userService.createPsychologistUser (p, initialUsername);
+		
 		System.out.println ("Initial username: "+ initialUsername);
 		return p;
 	}
@@ -39,6 +40,9 @@ public class PsychologistService {
 		if (phone != null){
 			p.setPhone (phone);
 		}
+	}
+	public Psychologist searchPsychologistById(String id){
+		return psychologistRepository.getPsychologistById (id);
 	}
 	
 	public void addPsychologistSpecialization(Psychologist p, Specialization specialization){

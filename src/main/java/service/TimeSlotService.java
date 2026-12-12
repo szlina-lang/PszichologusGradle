@@ -14,7 +14,6 @@ import java.util.UUID;
 
 public class TimeSlotService {
 	private TimeSlotRepository timeSlotRepository = TimeSlotRepository.getInstance ();
-	private PsychologistRepository psychologistRepository = PsychologistRepository.getInstance ();
 	
 	public List<TimeSlot> list (){
 		return timeSlotRepository.list ();

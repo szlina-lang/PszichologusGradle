@@ -53,7 +53,7 @@ class BookingManagerServiceTest {
 	void nemLehetStatustModositani(){
 		Booking booking = bookingManagerService.foglal (client,tsOne);
 		bookingManagerService.noShowConsultation (booking);
-		assertThrows (IllegalStateException.class, ()-> {booking.setStatus (BookingStatus.confirmed);});
+		assertThrows (IllegalStateException.class, ()-> {booking.setStatus (BookingStatus.no_show);});
 		
 		LocalDateTime startDateTwo = LocalDateTime.of (2026,12,21,15,15);
 		TimeSlot tsTwo = new TimeSlot ("SLOTATFED",psychologist,specialization,startDateTwo,80,ConsultationType.online,20000);

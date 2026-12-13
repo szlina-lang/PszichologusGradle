@@ -217,7 +217,8 @@ private static void psychologistCreationMenu (Scanner input, PsychologistService
 			}
 		}
 		Psychologist newPsychologist = psychologistService.createPsychologist (pName, pPhone, pEmail, specsOfNewP);
-		System.out.println ("New psychologist was successfully created!");
+		String username = newPsychologist.getUser ().getUsername ();
+		System.out.println ("The initial username: "+ username);
 		pCreation = false;
 	}
 }

@@ -18,8 +18,6 @@ public class PsychologistService {
 		psychologistRepository.add(p);
 		String initialUsername = String.valueOf (UUID.randomUUID ());
 		userService.createPsychologistUser (p, initialUsername);
-		
-		System.out.println ("Initial username: "+ initialUsername);
 		return p;
 	}
 	

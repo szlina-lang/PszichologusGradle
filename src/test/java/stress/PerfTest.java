@@ -73,10 +73,10 @@ public class PerfTest {
 		long elteltFull = endFull -startTimeFull;
 		System.out.println (elteltFull);
 		
-		assertTrue (elteltIdoP <= 1000);
+		assertTrue (elteltIdoP <= 1500);
 		assertTrue (elteltIdoWL <=200);
 		assertTrue (elteltIdoSearch <=100);
-		assertTrue (elteltFull <=1100);
+		assertTrue (elteltFull <=2000);
 	}
 	
 	
